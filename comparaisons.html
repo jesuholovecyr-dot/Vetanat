@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Comparaisons Rapides | VetAnat</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.comp-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.comp-tab{padding:.55rem 1.2rem;border-radius:var(--radius-full);border:1.5px solid var(--border);font-size:.85rem;font-weight:500;cursor:pointer;background:var(--surface-2);color:var(--text-secondary);transition:all .2s;}
+.comp-tab.active{background:var(--teal-600);color:#fff;border-color:var(--teal-600);}
+.comp-tab:hover:not(.active){border-color:var(--teal-300);color:var(--teal-600);}
+.comp-panel{display:none;animation:fadeIn .3s ease;}.comp-panel.active{display:block;}
+.highlight-cell{background:rgba(13,138,130,.1);font-weight:600;color:var(--teal-700);}
+[data-theme="dark"] .highlight-cell{color:var(--teal-300);background:rgba(46,196,186,.1);}
+.info-banner{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--teal-500);border-radius:var(--radius-md);padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.88rem;color:var(--text-secondary);}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<main>
+<div class="page-hero">
+  <div class="container">
+    <span class="tag">Outil pédagogique</span>
+    <h1>⚡ Comparaisons Rapides</h1>
+    <p>Tableaux comparatifs interactifs entre les 7 espèces domestiques et de production.</p>
+  </div>
+</div>
+<section class="section"><div class="container">
+  <div class="comp-tabs reveal">
+    <button class="comp-tab active" onclick="showComp('general',this)">🔢 Général</button>
+    <button class="comp-tab" onclick="showComp('dentition',this)">🦷 Dentition</button>
+    <button class="comp-tab" onclick="showComp('digestif',this)">🍃 Digestif</button>
+    <button class="comp-tab" onclick="showComp('cardio',this)">❤️ Cardio</button>
+    <button class="comp-tab" onclick="showComp('repro',this)">🔬 Reproduction</button>
+    <button class="comp-tab" onclick="showComp('squelette',this)">🦴 Squelette</button>
+  </div>
+
+  <!-- GÉNÉRAL -->
+  <div class="comp-panel active" id="comp-general">
+    <div class="info-banner">Paramètres physiologiques de base des principales espèces domestiques et de production.</div>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>Poids adulte</th><th>Temp. (°C)</th><th>FC repos (bpm)</th><th>FR (/min)</th><th>Durée vie</th><th>Locomotion</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td>5–90 kg</td><td>38–39</td><td>60–140</td><td>15–30</td><td>10–13 ans</td><td>Digitigrade</td></tr>
+        <tr><td>🐈 Chat</td><td>3–7 kg</td><td>38–39,5</td><td>120–240</td><td>20–40</td><td>12–18 ans</td><td>Digitigrade</td></tr>
+        <tr><td>🐄 Bovin</td><td>400–800 kg</td><td>38–39</td><td>40–70</td><td>10–30</td><td>15–20 ans</td><td>Unguligrade</td></tr>
+        <tr><td>🐑 Ovin</td><td>40–100 kg</td><td>38,5–39,5</td><td>60–80</td><td>16–34</td><td>10–12 ans</td><td>Unguligrade</td></tr>
+        <tr><td>🐐 Caprin</td><td>30–90 kg</td><td>38,5–39,5</td><td>60–90</td><td>15–30</td><td>10–15 ans</td><td>Unguligrade</td></tr>
+        <tr><td>🐖 Porcin</td><td>80–350 kg</td><td>38,5–40</td><td>60–90</td><td>10–20</td><td>10–15 ans</td><td>Unguligrade</td></tr>
+        <tr><td>🐴 Cheval</td><td>400–700 kg</td><td>37,5–38,5</td><td class="highlight-cell">28–44</td><td>8–16</td><td>25–30 ans</td><td>Unguligrade</td></tr>
+        <tr><td>🐔 Volaille</td><td>1,5–5 kg</td><td class="highlight-cell">40,5–42</td><td class="highlight-cell">250–400</td><td>15–30</td><td>5–10 ans</td><td>Digitigrade bipède</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- DENTITION -->
+  <div class="comp-panel" id="comp-dentition">
+    <div class="info-banner">Formule dentaire pour une demi-mâchoire (I/C/P/M). Total = somme × 2.</div>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>Formule (demi-mâchoire)</th><th>Total</th><th>Type</th><th>Particularités</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td>I3/3 C1/1 P4/4 M2/3</td><td class="highlight-cell">42</td><td>Brachyodonte</td><td>Carnassières P4 sup + M1 inf</td></tr>
+        <tr><td>🐈 Chat</td><td>I3/3 C1/1 P3/2 M1/1</td><td>30</td><td>Brachyodonte</td><td>Canines très développées, carnassières tranchantes</td></tr>
+        <tr><td>🐄 Bovin</td><td>I0/3 C0/1 P3/3 M3/3</td><td>32</td><td>Hypsodonte</td><td>Pas d'incisives supérieures → bourrelet calleux</td></tr>
+        <tr><td>🐑 Ovin</td><td>I0/3 C0/1 P3/3 M3/3</td><td>32</td><td>Hypsodonte</td><td>Identique au bovin</td></tr>
+        <tr><td>🐐 Caprin</td><td>I0/3 C0/1 P3/3 M3/3</td><td>32</td><td>Hypsodonte</td><td>Identique aux autres ruminants</td></tr>
+        <tr><td>🐖 Porcin</td><td>I3/3 C1/1 P4/4 M3/3</td><td class="highlight-cell">44</td><td>Brachyodonte</td><td>Dentition complète, crocs développés (verrat)</td></tr>
+        <tr><td>🐴 Cheval</td><td>I3/3 C1/1 P3-4/3 M3/3</td><td>40–42</td><td class="highlight-cell">Hypsodonte</td><td>Dents jugales longues, usure révèle l'âge</td></tr>
+        <tr><td>🐔 Volaille</td><td colspan="4" style="color:var(--text-muted);font-style:italic">Pas de dents — bec corné + gésier musculaire pour la trituration</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- DIGESTIF -->
+  <div class="comp-panel" id="comp-digestif">
+    <div class="info-banner">Comparaison des architectures digestives. Les ruminants possèdent 4 compartiments stomacaux.</div>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>Type digestif</th><th>Estomac</th><th>Longueur intestin</th><th>Transit total</th><th>Vésicule biliaire</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td>Monogastrique carnivore</td><td>Simple (1 poche)</td><td>~2–4 m (6×corp.)</td><td>12–30h</td><td>✅ Oui</td></tr>
+        <tr><td>🐈 Chat</td><td>Monogastrique carnivore strict</td><td>Simple (1 poche)</td><td>~1,5–2 m</td><td>10–20h</td><td>✅ Oui</td></tr>
+        <tr><td>🐄 Bovin</td><td class="highlight-cell">Polygastrique ruminant</td><td class="highlight-cell">4 poches (150 L)</td><td>~50–60 m</td><td>70–100h</td><td>✅ Oui</td></tr>
+        <tr><td>🐑 Ovin</td><td>Polygastrique ruminant</td><td>4 poches (~30 L)</td><td>~30 m</td><td>50–80h</td><td>✅ Oui</td></tr>
+        <tr><td>🐐 Caprin</td><td>Polygastrique ruminant</td><td>4 poches (~20 L)</td><td>~30 m</td><td>50–80h</td><td>✅ Oui</td></tr>
+        <tr><td>🐖 Porcin</td><td>Monogastrique omnivore</td><td>Simple + diverticule</td><td>~15–20 m</td><td>24–48h</td><td>✅ Oui</td></tr>
+        <tr><td>🐴 Cheval</td><td class="highlight-cell">Monogastrique post-fermentaire</td><td>Simple + caecum 30 L</td><td>~30 m</td><td>36–72h</td><td class="highlight-cell">❌ Non</td></tr>
+        <tr><td>🐔 Volaille</td><td>Monogastrique spécialisé</td><td>Jabot + proventricule + gésier</td><td>~1,8 m</td><td>2–6h</td><td>✅ Petite</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- CARDIO -->
+  <div class="comp-panel" id="comp-cardio">
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>FC repos (bpm)</th><th>Poids cœur/corps</th><th>Pression syst. (mmHg)</th><th>Hématocrite (%)</th><th>Particularités</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td>60–140</td><td>0,6–0,8%</td><td>100–150</td><td>37–55</td><td>Arythmie sinusale respiratoire normale</td></tr>
+        <tr><td>🐈 Chat</td><td class="highlight-cell">120–240</td><td>0,5%</td><td>100–140</td><td>24–45</td><td>CMH très fréquente (Maine Coon, Ragdoll)</td></tr>
+        <tr><td>🐄 Bovin</td><td>40–70</td><td>0,4–0,5%</td><td>120–160</td><td>24–46</td><td>Péricardite traumatique (corps étranger)</td></tr>
+        <tr><td>🐑 Ovin</td><td>60–80</td><td>0,5%</td><td>100–140</td><td>27–45</td><td>Sensible à la pneumonie enzootique</td></tr>
+        <tr><td>🐐 Caprin</td><td>60–90</td><td>0,5%</td><td>100–140</td><td>22–38</td><td>Résistant aux variations de température</td></tr>
+        <tr><td>🐖 Porcin</td><td>60–90</td><td>0,25–0,35%</td><td>100–160</td><td>32–50</td><td>Coronaires sans anastomoses → modèle infarctus</td></tr>
+        <tr><td>🐴 Cheval</td><td class="highlight-cell">28–44</td><td class="highlight-cell">0,7–1,0%</td><td>100–140</td><td>32–53</td><td>Rate contractile → débit O₂ ×3 à l'effort</td></tr>
+        <tr><td>🐔 Volaille</td><td class="highlight-cell">250–400</td><td class="highlight-cell">~1%</td><td>130–170</td><td>25–35</td><td>FC très élevée, mort subite en élevage intensif</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- REPRODUCTION -->
+  <div class="comp-panel" id="comp-repro">
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>Gestation</th><th>Durée cycle</th><th>Type cycle</th><th>Ovulation</th><th>Placenta</th><th>Portée moy.</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td>~63 j</td><td>6–7 mois</td><td>Mono/Diœstrus</td><td>Spontanée</td><td>Zonaire</td><td>4–8</td></tr>
+        <tr><td>🐈 Chat</td><td>~63–65 j</td><td>14–21 j</td><td>Polyœstrus saisonnier</td><td class="highlight-cell">Provoquée</td><td>Zonaire</td><td>3–5</td></tr>
+        <tr><td>🐄 Bovin</td><td class="highlight-cell">~280 j</td><td>21 j</td><td>Polyœstrus</td><td>Spontanée</td><td>Cotylédonaire</td><td>1</td></tr>
+        <tr><td>🐑 Ovin</td><td>~147 j</td><td>17 j</td><td>Polyœstrus court-jour</td><td>Spontanée</td><td>Cotylédonaire</td><td>1–3</td></tr>
+        <tr><td>🐐 Caprin</td><td>~150 j</td><td>19–21 j</td><td>Polyœstrus court-jour</td><td>Spontanée</td><td>Cotylédonaire</td><td>1–3</td></tr>
+        <tr><td>🐖 Porcin</td><td>~114 j</td><td>21 j</td><td>Polyœstrus</td><td>Spontanée</td><td>Diffus</td><td class="highlight-cell">10–16</td></tr>
+        <tr><td>🐴 Cheval</td><td class="highlight-cell">~340 j</td><td>21 j</td><td>Polyœstrus long-jour</td><td>Spontanée</td><td>Diffus</td><td>1</td></tr>
+        <tr><td>🐔 Volaille</td><td>21 j (incubation)</td><td>24–26h (ponte)</td><td>Ponte continue</td><td>Spontanée</td><td>Ovipare</td><td>1 œuf/cycle</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- SQUELETTE -->
+  <div class="comp-panel" id="comp-squelette">
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Espèce</th><th>Nb os (approx.)</th><th>Formule vertébrale</th><th>Doigts ant.</th><th>Doigts post.</th><th>Clavicule</th></tr></thead>
+      <tbody>
+        <tr><td>🐕 Chien</td><td class="highlight-cell">~319</td><td>C7-T13-L7-S3-Cy21</td><td>5 (ergot)</td><td>4 (± ergot)</td><td>Vestigiale</td></tr>
+        <tr><td>🐈 Chat</td><td>~230</td><td>C7-T13-L7-S3-Cy21</td><td>5 (ergot)</td><td>4 (± ergot)</td><td>Petite, flottante</td></tr>
+        <tr><td>🐄 Bovin</td><td>~207</td><td>C7-T13-L6-S5-Cy18</td><td>4 (III+IV porteurs)</td><td>4 (III+IV porteurs)</td><td>Absente</td></tr>
+        <tr><td>🐑 Ovin</td><td>~180</td><td>C7-T13-L6-S4-Cy16</td><td>4</td><td>4</td><td>Absente</td></tr>
+        <tr><td>🐐 Caprin</td><td>~180</td><td>C7-T13-L6-S4-Cy12</td><td>4</td><td>4</td><td>Absente</td></tr>
+        <tr><td>🐖 Porcin</td><td>~216</td><td>C7-T14-L6-S4-Cy20</td><td>4 (II+V vestigiaux)</td><td>4 (II+V vestigiaux)</td><td>Petite</td></tr>
+        <tr><td>🐴 Cheval</td><td>~205</td><td class="highlight-cell">C7-T18-L6-S5-Cy17</td><td class="highlight-cell">1 (III seul)</td><td class="highlight-cell">1 (III seul)</td><td>Absente</td></tr>
+        <tr><td>🐔 Volaille</td><td>~120</td><td>C14-T7-LS fusionné-Cy6</td><td>3–4</td><td>3–4</td><td>Furcula (fourchette)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+</main>
+<script src="nav.js"></script>
+<script>function showComp(id,btn){document.querySelectorAll('.comp-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.comp-tab').forEach(b=>b.classList.remove('active'));document.getElementById('comp-'+id).classList.add('active');btn.classList.add('active');}</script>
+</body></html>

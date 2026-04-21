@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Le Savais-tu ? — 105 Anecdotes | VetAnat</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero-s{padding:calc(var(--nav-h)+3.5rem) 0 3rem;background:linear-gradient(135deg,#0a2e2e,#0d5450);color:#fff;text-align:center;}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;}
+.filter-btn{padding:.45rem 1.1rem;border-radius:var(--radius-full);font-size:.82rem;font-weight:500;cursor:pointer;background:var(--surface-2);border:1px solid var(--border);color:var(--text-secondary);transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--teal-500);color:#fff;border-color:var(--teal-500);}
+.random-section{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));border-radius:var(--radius-xl);padding:3rem 2.5rem;text-align:center;color:#fff;margin-bottom:4rem;position:relative;overflow:hidden;}
+.random-section::before{content:'?';position:absolute;right:-1rem;top:-2rem;font-family:var(--font-display);font-size:12rem;font-weight:900;color:rgba(255,255,255,.05);line-height:1;pointer-events:none;}
+.rcard{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-lg);padding:2rem;max-width:650px;margin:1.5rem auto;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;transition:all .4s;}
+.rcard .re{font-size:2.5rem;}.rcard .rc{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+.rcard .rt{font-family:var(--font-display);font-size:1.1rem;font-weight:700;}
+.rcard .rp{font-size:.9rem;color:rgba(255,255,255,.82);line-height:1.65;}
+.anecdotes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem;}
+.anecdote-card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;transition:all .3s;}
+.anecdote-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--teal-300);}
+.ac-top{display:flex;align-items:center;gap:.6rem;}
+.ac-emoji{font-size:1.8rem;}
+.ac-cat{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-500);}
+.ac-sp{font-size:.75rem;color:var(--text-muted);}
+.anecdote-card h4{font-size:.98rem;line-height:1.35;}
+.anecdote-card p{font-size:.85rem;line-height:1.65;margin:0;flex:1;}
+.ac-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;}
+.share-btns{display:flex;gap:.4rem;}
+.share-btn{width:28px;height:28px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:.75rem;background:var(--surface-2);border:1px solid var(--border);cursor:pointer;transition:all .2s;color:var(--text-secondary);}
+.share-btn:hover{background:var(--teal-50);color:var(--teal-600);border-color:var(--teal-300);}
+.num-badge{font-family:var(--font-mono);font-size:.65rem;color:var(--text-light);}
+.sbar{display:flex;gap:.75rem;max-width:480px;margin:0 auto 2.5rem;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-full);padding:.5rem .5rem .5rem 1.25rem;align-items:center;}
+.sbar input{flex:1;border:none;outline:none;background:transparent;font-family:var(--font-body);font-size:.9rem;color:var(--text-primary);}
+.sbar button{background:var(--teal-500);color:#fff;border:none;padding:.45rem 1rem;border-radius:var(--radius-full);font-size:.82rem;font-weight:500;cursor:pointer;}
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--teal-700);color:#fff;padding:.6rem 1.5rem;border-radius:var(--radius-full);font-size:.85rem;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;z-index:9999;box-shadow:var(--shadow-md);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.count-banner{text-align:center;margin-bottom:2rem;font-size:.9rem;color:var(--text-muted);}
+.count-banner strong{color:var(--teal-600);}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<main>
+<section class="hero-s">
+  <div class="container">
+    <span class="tag">Section spéciale</span>
+    <h1 style="color:#fff;margin:.75rem 0 .5rem;">🧠 Le savais-tu ?</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;max-width:560px;margin:0 auto;">105 anecdotes fascinantes, scientifiquement vérifiées, sur les animaux domestiques et de production.</p>
+  </div>
+</section>
+
+<section class="section"><div class="container">
+  <div class="random-section reveal">
+    <h3 style="color:#fff;margin-bottom:.25rem;">✨ Anecdote aléatoire</h3>
+    <p style="color:rgba(255,255,255,.6);font-size:.9rem;">Découvrez un fait surprenant à chaque clic</p>
+    <div class="rcard" id="rcard">
+      <span class="re">🐾</span>
+      <span class="rc">Cliquez sur le bouton ci-dessous</span>
+      <span class="rt">Découvrez une anecdote fascinante</span>
+    </div>
+    <button class="btn btn-ghost btn-lg" onclick="showRandom()">🎲 Nouvelle anecdote</button>
+  </div>
+
+  <div class="sbar reveal">
+    <input type="text" id="s-input" placeholder="Rechercher une anecdote…" oninput="filterCards()">
+    <button onclick="filterCards()">Chercher</button>
+  </div>
+
+  <div class="filter-bar reveal" id="filter-bar">
+    <button class="filter-btn active" data-cat="all" onclick="setFilter('all',this)">Toutes (105)</button>
+    <button class="filter-btn" data-cat="Anatomie" onclick="setFilter('Anatomie',this)">🦴 Anatomie</button>
+    <button class="filter-btn" data-cat="Physiologie" onclick="setFilter('Physiologie',this)">💓 Physiologie</button>
+    <button class="filter-btn" data-cat="Comportement" onclick="setFilter('Comportement',this)">🧬 Comportement</button>
+    <button class="filter-btn" data-cat="Records" onclick="setFilter('Records',this)">🏆 Records</button>
+    <button class="filter-btn" data-cat="Sens" onclick="setFilter('Sens',this)">👁️ Sens</button>
+    <button class="filter-btn" data-cat="Reproduction" onclick="setFilter('Reproduction',this)">🔬 Reproduction</button>
+  </div>
+
+  <div class="count-banner"><strong id="vis-count">105</strong> anecdotes affichées</div>
+  <div class="anecdotes-grid" id="ag"></div>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="nav.js"></script>
+<script>
+const AN=[
+  {id:1,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'Le cheval ne peut pas vomir',d:"Le cardia équin est un sphincter si puissant et l'angle d'insertion si prononcé que le cheval est physiologiquement incapable de régurgiter. Cette particularité rend les coliques potentiellement mortelles."},
+  {id:2,cat:'Anatomie',sp:'Chat',e:'🐈',t:'La clavicule du chat est vestigiale',d:"La clavicule du chat est réduite à un petit os flottant non articulé. Cela lui permet de passer dans toute ouverture où sa tête peut passer — une adaptation précieuse pour la chasse."},
+  {id:3,cat:'Anatomie',sp:'Chien',e:'🐕',t:'Le chien a un os dans le pénis',d:"Le baculum (os pénien) est présent chez le mâle. Il facilite l'accouplement prolongé (coït bloqué). Sa taille varie selon les races et peut servir d'indicateur de maturité sexuelle."},
+  {id:4,cat:'Anatomie',sp:'Bovin',e:'🐄',t:'La vache n\'a pas de dents incisives supérieures',d:"Les bovins sont dépourvus d'incisives à la mâchoire supérieure. Un bourrelet calleux s'y substitue pour saisir l'herbe, permettant d'arracher les végétaux sans les couper ras."},
+  {id:5,cat:'Anatomie',sp:'Mouton',e:'🐑',t:'Les pupilles rectangulaires tournent avec la tête',d:"Les pupilles horizontales des ovins offrent un champ visuel de 320°. Leurs yeux pivotent dans l'orbite pour maintenir la pupille horizontale même quand la tête baisse pour brouter."},
+  {id:6,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'Le cheval peut dormir debout sans effort musculaire',d:"Grâce au système d'enclenchement passif (apparatus suspensorius), le cheval verrouille ses articulations mécaniquement. Mais le sommeil paradoxal (REM) ne peut se produire que couché."},
+  {id:7,cat:'Anatomie',sp:'Porc',e:'🐖',t:'Le porc a 14 à 15 paires de côtes',d:"Contre 13 chez le chien et 18 chez le cheval. Cette cage thoracique allongée protège ses organes abdominaux volumineux et contribue à sa silhouette cylindrique caractéristique."},
+  {id:8,cat:'Anatomie',sp:'Volaille',e:'🐔',t:'Les poulets respirent avec des sacs aériens',d:"Les oiseaux respirent grâce à 9 sacs aériens qui servent de soufflets. L'air circule en flux unidirectionnel permanent à travers les poumons — deux cycles respiratoires pour une inspiration complète."},
+  {id:9,cat:'Anatomie',sp:'Chat',e:'🐈',t:'La langue du chat a des papilles creuses',d:"Les papilles filiformes de la langue féline sont creuses comme des cuillères microscopiques, capables de transporter la salive jusque dans les profondeurs du pelage — un outil de toilettage ultra-efficace."},
+  {id:10,cat:'Anatomie',sp:'Bovin',e:'🐄',t:'Le rumen peut contenir plus de 150 litres',d:"Le rumen (panse) est le plus grand compartiment de l'estomac bovin, pouvant contenir 100 à 150 L chez une vache adulte. Il héberge plus de 10 milliards de bactéries par millilitre."},
+  {id:11,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'Le cheval marche sur un seul doigt',d:"Le membre du cheval ne repose que sur le doigt III (le majeur), entièrement encapsulé dans le sabot. Les doigts II et IV sont réduits à des vestiges osseux appelés os stylets."},
+  {id:12,cat:'Anatomie',sp:'Chien',e:'🐕',t:'Certains chiens ont un ergot double',d:"L'ergot est le vestige du pouce. Certaines races (Berger des Pyrénées, Beauceron) ont des ergots doubles articulés aux membres postérieurs, exigés dans leur standard de race."},
+  {id:13,cat:'Anatomie',sp:'Volaille',e:'🐔',t:'Le gésier peut broyer avec une force de 30 kg',d:"Le gésier du poulet est un estomac musculaire broyant les grains avec une force équivalente à 30 kg. Des petits cailloux (gravier) ingérés volontairement y servent de meules."},
+  {id:14,cat:'Anatomie',sp:'Caprin',e:'🐐',t:'Les chèvres ont aussi des pupilles horizontales',d:"Comme les moutons, les chèvres ont des pupilles en fentes horizontales. Ce type de pupille est caractéristique des proies, offrant une surveillance quasi-panoramique contre les prédateurs."},
+  {id:15,cat:'Anatomie',sp:'Porc',e:'🐖',t:'Le groin est un organe sensoriel unique',d:"Richement innervé et vascularisé, le groin contient des récepteurs tactiles, des terminaisons olfactives et est soutenu par le muscle rostral. C'est un outil de fouissage d'une précision remarquable."},
+  {id:16,cat:'Anatomie',sp:'Chat',e:'🐈',t:'Le chat a une troisième paupière',d:"La membrane nictitante (troisième paupière) est un voile translucide dans l'angle interne de l'œil. Elle protège la cornée et produit 30 à 50% du film lacrymal. Son prolapsus peut indiquer une maladie systémique."},
+  {id:17,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'La rate du cheval est un réservoir sanguin',d:"La rate équine peut se contracter puissamment à l'effort, libérant jusqu'à 12 L de sang riche en érythrocytes dans la circulation, augmentant le transport d'oxygène de 30 à 50%."},
+  {id:18,cat:'Anatomie',sp:'Chien',e:'🐕',t:'300 millions de récepteurs olfactifs dans le nez du chien',d:"Contre seulement 5 millions chez l'humain. La muqueuse olfactive occupe 130 cm² (vs 3 cm²). Un chien peut détecter une substance diluée à 1 partie par trillion."},
+  {id:19,cat:'Anatomie',sp:'Porc',e:'🐖',t:'Le cœur du porc ressemble au cœur humain',d:"Les valves et coronaires porcines sont si similaires aux structures humaines que les xénogreffes porcines sont utilisées en chirurgie cardiaque depuis les années 1970."},
+  {id:20,cat:'Anatomie',sp:'Volaille',e:'🐔',t:'Les os des oiseaux sont pneumatisés',d:"Les os longs des oiseaux sont creux et reliés au système respiratoire. Cette pneumatisation réduit considérablement la masse corporelle tout en maintenant une résistance structurelle suffisante."},
+  {id:21,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'Le cheval est respirateur nasal obligatoire',d:"Le voile du palais du cheval est long et s'enroule autour de l'épiglotte, l'obligeant à respirer exclusivement par les naseaux. C'est pourquoi les hémorragies nasales à l'effort sont des urgences."},
+  {id:22,cat:'Anatomie',sp:'Bovin',e:'🐄',t:'La vache produit de la bile en continu',d:"Contrairement au cheval (qui n'a pas de vésicule biliaire), la vache a une vésicule biliaire, mais la production et l'excrétion biliaires sont continues, corrélées au rythme de la rumination."},
+  {id:23,cat:'Anatomie',sp:'Cheval',e:'🐴',t:'Le cheval n\'a pas de vésicule biliaire',d:"La bile est excrétée directement et en continu dans le duodénum. Cette anatomie impose une alimentation fractionnée. L'ingestion d'un repas lipidique en bolus peut déclencher une hépatolipidose."},
+  {id:24,cat:'Anatomie',sp:'Mouton',e:'🐑',t:'Les glandes interdigitées du mouton',d:"Les glandes interdigitées (entre les onglons) sécrètent une substance odorante permettant aux membres d'un troupeau de se retrouver et de se suivre — une adaptation de communication chimique ancestrale."},
+  {id:25,cat:'Anatomie',sp:'Chien',e:'🐕',t:'Le chien a une clavicule vestigiale',d:"Absence ou réduction extrême de la clavicule chez le chien permet à l'épaule de se rapprocher du plan sagittal, augmentant la longueur de foulée et l'amplitude de locomotion au galop."},
+  {id:26,cat:'Physiologie',sp:'Bovin',e:'🐄',t:'La vache rumine 8 heures par jour',d:"Une vache laitière régurgite et remâche ses aliments 40 000 à 70 000 fois par jour. Chaque bouchée de rumination dure 1 à 2 secondes. La rumination est un indicateur fiable de bien-être animal."},
+  {id:27,cat:'Physiologie',sp:'Chat',e:'🐈',t:'Le ronronnement a une fréquence thérapeutique',d:"Le ronronnement se produit à 25–50 Hz, précisément la plage favorisant la cicatrisation osseuse. Des études suggèrent que les chats ronronnent aussi pour s'auto-soigner lors de douleurs."},
+  {id:28,cat:'Physiologie',sp:'Chat',e:'🐈',t:'Le chat ne perçoit pas le goût sucré',d:"Les félidés ont perdu le gène Tas1r2 codant pour le récepteur du sucre, une mutation maintenue car inutile pour des carnivores stricts. Seuls mammifères connus incapables de goûter le sucré."},
+  {id:29,cat:'Physiologie',sp:'Porc',e:'🐖',t:'Le porc régule mal sa température',d:"Le porc a très peu de glandes sudoripares et ne peut pas haleter efficacement. Sa thermorégulation repose sur le contact avec des surfaces fraîches. La chaleur est un stress majeur en élevage porcin."},
+  {id:30,cat:'Physiologie',sp:'Volaille',e:'🐔',t:'La poule produit un œuf toutes les 24–26 heures',d:"La formation d'un œuf prend 24 à 26 heures : 15–30 min pour l'albumen, 1–2 h pour les membranes coquillières, et 20 h pour la coquille. La poule recommence 30 min après la ponte."},
+  {id:31,cat:'Physiologie',sp:'Chien',e:'🐕',t:'Le chien détecte les changements de pression',d:"Des études montrent que les chiens peuvent anticiper les orages grâce à des chémorécepteurs nasaux sensibles aux variations de pression et aux ions électrostatiques précédant les tempêtes."},
+  {id:32,cat:'Physiologie',sp:'Bovin',e:'🐄',t:'400 à 500 L de sang pour produire 1 L de lait',d:"La production d'un litre de lait nécessite que 400 à 500 litres de sang passent par la mamelle. Une vache haute productrice peut synthétiser 45 L de lait par jour."},
+  {id:33,cat:'Physiologie',sp:'Cheval',e:'🐴',t:'Le cheval produit 30 L de salive par jour',d:"La salive équine est riche en bicarbonate et tamponne l'acidité gastrique. La production est continue et proportionnelle au temps de mastication — raison pour laquelle les repas fréquents sont essentiels."},
+  {id:34,cat:'Physiologie',sp:'Chat',e:'🐈',t:'Le chat a besoin de taurine dans son alimentation',d:"Contrairement au chien et à l'homme, le chat ne peut pas synthétiser la taurine. Une carence entraîne une dégénérescence rétinienne progressive et une cardiomyopathie dilatée, potentiellement mortelle."},
+  {id:35,cat:'Physiologie',sp:'Porc',e:'🐖',t:'Le porc digère 85% des protéines végétales',d:"L'appareil digestif du porc est remarquablement efficace pour les protéines. Son pancréas sécrète une grande diversité d'enzymes protéolytiques, ce qui en fait un excellent modèle de digestion humaine."},
+  {id:36,cat:'Physiologie',sp:'Volaille',e:'🐔',t:'La température corporelle du poulet est de 41°C',d:"Plus élevée que la plupart des mammifères (38–39°C). Ce métabolisme de base élevé soutient une croissance rapide et une production d'œufs intense."},
+  {id:37,cat:'Physiologie',sp:'Bovin',e:'🐄',t:'Les ruminants produisent 500 L de méthane par jour',d:"La fermentation ruminale produit jusqu'à 500 L de méthane par vache par jour, représentant 14,5% des émissions mondiales de gaz à effet de serre d'origine anthropique selon la FAO."},
+  {id:38,cat:'Physiologie',sp:'Chien',e:'🐕',t:'L\'arythmie sinusale du chien est normale',d:"Chez le chien sain, la fréquence cardiaque augmente à l'inspiration et ralentit à l'expiration. Cette variation est normale et même un signe de bonne santé cardiaque."},
+  {id:39,cat:'Physiologie',sp:'Cheval',e:'🐴',t:'Respiration et galop sont synchronisés',d:"À allure rapide, chaque foulée force le cheval à expirer (compression des viscères) puis à inspirer (étirement). La fréquence respiratoire ne peut pas dépasser la fréquence de galop."},
+  {id:40,cat:'Physiologie',sp:'Chat',e:'🐈',t:'Le chat utilise les protéines comme énergie',d:"Le chat utilise les protéines comme source principale d'énergie — même au repos. Il ne peut pas réduire son catabolisme protéique lors d'un jeûne, d'où sa vulnérabilité à la lipidose hépatique."},
+  {id:41,cat:'Physiologie',sp:'Mouton',e:'🐑',t:'Sans tonte, la toison devient incontrôlable',d:"Contrairement aux moutons sauvages (muflons) qui muent, les races domestiques ont perdu ce mécanisme. Un mouton non tondu pendant 5 ans peut porter une toison de 40 kg."},
+  {id:42,cat:'Physiologie',sp:'Bovin',e:'🐄',t:'Les bovins ont une vue presque à 360°',d:"Avec un champ visuel de 330°, les bovins ont un angle mort minimal juste derrière la tête. Leur vision binoculaire frontale est cependant limitée à 25–50°, réduisant la perception de profondeur."},
+  {id:43,cat:'Physiologie',sp:'Cheval',e:'🐴',t:'Les poulains courent en 2 heures',d:"Les chevaux sont des nidifuges précoces : un poulain se lève en 30–60 min, tète en 1–2 h et peut courir aux côtés de sa mère en moins de 3 heures — essentiel pour la survie en milieu naturel."},
+  {id:44,cat:'Physiologie',sp:'Caprin',e:'🐐',t:'Le lait de chèvre est naturellement homogène',d:"Les globules gras du lait de chèvre sont plus petits que ceux du lait de vache et contiennent plus d'acides gras à chaîne courte, le rendant naturellement homogène et plus facile à digérer."},
+  {id:45,cat:'Physiologie',sp:'Volaille',e:'🐔',t:'La poule reconnaît plus de 100 visages',d:"Des chercheurs de Cambridge ont démontré que les poules peuvent mémoriser et distinguer plus de 100 visages individuels, humains et congénères. Elles maintiennent des hiérarchies sociales complexes."},
+  {id:46,cat:'Physiologie',sp:'Chien',e:'🐕',t:'Le chien a un sens du temps remarquable',d:"Des études IRM montrent une activation de l'hippocampe proportionnelle à la durée de séparation du propriétaire — une forme de mémoire épisodique temporelle chez le chien."},
+  {id:47,cat:'Physiologie',sp:'Chat',e:'🐈',t:'Le chat voit 6 fois mieux dans l\'obscurité',d:"Grâce au tapetum lucidum et à des pupilles à dilatation maximale, le chat exploite toute la lumière disponible. Ses bâtonnets sont 6 à 8 fois plus sensibles que les nôtres."},
+  {id:48,cat:'Physiologie',sp:'Bovin',e:'🐄',t:'Le cœur d\'une vache pèse 2 à 3 kg',d:"Proportionnellement, le cœur bovin représente 0,4 à 0,5% du poids corporel. Chez une vache de 600 kg, cela représente 2,4 à 3 kg. Sa fréquence cardiaque au repos est de 40 à 70 bpm."},
+  {id:49,cat:'Physiologie',sp:'Porc',e:'🐖',t:'La truie peut allaiter 14 porcelets simultanément',d:"La truie possède 12 à 16 mamelons. Chaque porcelet s'approprie un mamelon exclusif dès les premières heures. Les mamelons antérieurs, plus productifs, font l'objet d'une compétition intense."},
+  {id:50,cat:'Physiologie',sp:'Cheval',e:'🐴',t:'Le cheval consomme 50 L d\'eau par jour',d:"Un cheval adulte au repos boit 25 à 50 L par jour. En période de chaleur ou à l'effort intense, ce besoin peut doubler ou tripler. La déshydratation est un facteur de risque majeur de coliques."},
+  {id:51,cat:'Comportement',sp:'Chien',e:'🐕',t:'Le chien suit le regard humain',d:"Les chiens ont coévolué avec l'humain depuis 15 000 ans et ont développé la capacité unique de suivre le regard humain et d'utiliser le contact oculaire pour communiquer. Les loups ne présentent pas ce comportement."},
+  {id:52,cat:'Comportement',sp:'Chat',e:'🐈',t:'Le clignement lent du chat est un signe d\'affection',d:"Le « baiser des yeux » félin — un clignement lent délibéré — est un signal de confiance et d'apaisement. Des études montrent que les humains peuvent initier des interactions positives en imitant ce geste."},
+  {id:53,cat:'Comportement',sp:'Bovin',e:'🐄',t:'Les vaches ont des amies préférées',d:"Des recherches montrent que les vaches forment des liens préférentiels durables avec 2 à 4 congénères. Séparées de leurs « meilleures amies », elles présentent des niveaux de stress mesurables (cortisol élevé)."},
+  {id:54,cat:'Comportement',sp:'Porc',e:'🐖',t:'Le porc joue aux jeux vidéo',d:"Des porcs entraînés à déplacer un curseur avec leur groin ont résolu des tâches cognitives sur écran, démontrant une mémoire spatiale, une compréhension symbolique et des comportements altruistes."},
+  {id:55,cat:'Comportement',sp:'Mouton',e:'🐑',t:'Les moutons reconnaissent 50 visages pendant 2 ans',d:"Des chercheurs de Cambridge ont prouvé que les moutons mémorisent jusqu'à 50 visages (humains et ovins) pendant plus de 2 ans, grâce à des zones cérébrales spécialisées."},
+  {id:56,cat:'Comportement',sp:'Volaille',e:'🐔',t:'Les poussins comprennent les nombres dès la naissance',d:"Dès leur éclosion, les poussins discriminent des groupes selon leur quantité. Cette capacité numérique précoce suggère que les bases du traitement numérique sont très ancestrales."},
+  {id:57,cat:'Comportement',sp:'Cheval',e:'🐴',t:'Les chevaux mémorisent les expressions humaines',d:"Des études montrent que les chevaux reconnaissent les expressions faciales humaines en photo et adaptent leur vigilance selon qu'ils voient un visage positif ou négatif."},
+  {id:58,cat:'Comportement',sp:'Chat',e:'🐈',t:'Le chat miaule pour communiquer avec les humains',d:"Les chats adultes ne miaulent presque pas entre eux. Ce comportement vocal semble s'être développé pour interagir avec les humains. Chaque chat adapte ses miaulements à son propriétaire spécifique."},
+  {id:59,cat:'Comportement',sp:'Bovin',e:'🐄',t:'Les vaches s\'automédiquent avec des plantes',d:"Des observations en pâture libre montrent que les bovins malades sélectionnent préférentiellement des plantes riches en tanins ou en composés antiparasitaires — une phytothérapie instinctive."},
+  {id:60,cat:'Comportement',sp:'Chien',e:'🐕',t:'Le chien tourne avant de se coucher',d:"Ce comportement ancestral imite le tassement de l'herbe pour créer un lit. C'est également un moyen d'évaluer les menaces dans toutes les directions avant de dormir."},
+  {id:61,cat:'Comportement',sp:'Porc',e:'🐖',t:'Les porcelets apprennent de leur mère en 48h',d:"Les porcelets mémorisent la voix de leur mère dans les 48 premières heures. La truie grogne rythmiquement pendant la tétée (invitation à téter), un signal conditionné."},
+  {id:62,cat:'Comportement',sp:'Cheval',e:'🐴',t:'Le cheval ne oublie pas',d:"Une étude de 2020 démontre que les chevaux se souviennent des expressions émotionnelles des humains des heures après une première rencontre et adaptent leur comportement en conséquence."},
+  {id:63,cat:'Comportement',sp:'Chat',e:'🐈',t:'Le chat marque avec des glandes faciales',d:"Les glandes péri-orales, mentonnières et frontales sécrètent des phéromones de marquage. Le frottement (bunting) contre les meubles ou les humains est un comportement d'appropriation territoriale."},
+  {id:64,cat:'Comportement',sp:'Volaille',e:'🐔',t:'Les poules empathisent avec leurs poussins',d:"Des expériences montrent que des poules éprouvent un stress mesurable (fréquence cardiaque accrue) lorsque leurs poussins sont soumis à une légère perturbation, sans que la mère ne soit menacée."},
+  {id:65,cat:'Comportement',sp:'Caprin',e:'🐐',t:'La chèvre regarde un humain pour obtenir de l\'aide',d:"Contrairement aux chiens ou chevaux, les chèvres regardent un humain face à une tâche inaccessible. Ce comportement, typique des animaux domestiques, est absent chez leurs proches sauvages."},
+  {id:66,cat:'Comportement',sp:'Bovin',e:'🐄',t:'Les veaux jouent comme des enfants',d:"Les veaux présentent tous les marqueurs comportementaux du jeu : courses frénétiques, cabrioles et exploration d'objets. Ces comportements sont indicateurs d'un bon état de bien-être et de santé."},
+  {id:67,cat:'Comportement',sp:'Chien',e:'🐕',t:'Le chien détecte des maladies par l\'odorat',d:"Des études cliniques ont démontré que des chiens entraînés peuvent détecter certains cancers, l'hypoglycémie, les crises épileptiques et la COVID-19 avec une précision allant jusqu'à 97%."},
+  {id:68,cat:'Comportement',sp:'Porc',e:'🐖',t:'Le porc grogne différemment selon ses émotions',d:"Des enregistrements acoustiques montrent que les grognements porcins varient significativement selon le contexte émotionnel. Les vocalises positives diffèrent des vocalises négatives (peur, douleur)."},
+  {id:69,cat:'Comportement',sp:'Chat',e:'🐈',t:'Le chat amène des proies comme cadeau pédagogique',d:"Quand un chat ramène une proie (même jouet), il cherche probablement à « enseigner » à ses humains comment chasser — un comportement maternel transféré aux membres de son groupe social."},
+  {id:70,cat:'Comportement',sp:'Cheval',e:'🐴',t:'Les chevaux bâillent pour libérer du stress',d:"Le bâillement chez le cheval est associé à une libération de tension musculaire après un apprentissage. C'est un signe que le cheval intègre les informations — un signal positif pour l'entraîneur."},
+  {id:71,cat:'Comportement',sp:'Caprin',e:'🐐',t:'Les chèvres escaladent des surfaces verticales',d:"Les chèvres grimpent sur des murs ou barrages inclinés grâce à leur sabot préhensile, à deux doigts s'écartant sur surface rugueuse, et à leur faible centre de gravité."},
+  {id:72,cat:'Comportement',sp:'Volaille',e:'🐔',t:'Le coq fait la sentinelle pour son groupe',d:"Pendant que les poules s'alimentent, le coq maintient une vigilance élevée et émet des cris d'alarme spécifiques selon la nature de la menace : aérienne ou terrestre."},
+  {id:73,cat:'Comportement',sp:'Mouton',e:'🐑',t:'Les moutons évitent les individus stressés',d:"Des recherches montrent que les moutons évitent les congénères dont la posture et les expressions faciales signalent la peur — une forme d'empathie comportementale."},
+  {id:74,cat:'Comportement',sp:'Bovin',e:'🐄',t:'Les bovins s\'alignent sur l\'axe nord-sud',d:"Des images satellites de milliers de troupeaux montrent qu'ils s'alignent préférentiellement sur l'axe nord-sud en broutant ou se reposant — une sensibilité au champ magnétique terrestre."},
+  {id:75,cat:'Comportement',sp:'Chien',e:'🐕',t:'Le chien a un sens du temps',d:"Des études IRM montrent une activation de l'hippocampe proportionnelle à la durée de séparation du propriétaire. Le chien distingue 30 minutes de 2 heures d'absence — une mémoire temporelle."},
+  {id:76,cat:'Records',sp:'Bovin',e:'🐄',t:'Record de production laitière : 32 804 kg',d:"Détenu par une vache Holstein américaine (Selz-Pralle Aftershock 3918) en 2016 — soit environ 90 L par jour pendant 365 jours, une performance métabolique extrême."},
+  {id:77,cat:'Records',sp:'Cheval',e:'🐴',t:'Le cheval le plus rapide : 88 km/h',d:"Des vitesses de 88 km/h ont été enregistrées sur très courte distance. Winning Brew, pur-sang anglais, a été chronométré à 70,76 km/h en 2008 sur 402 m."},
+  {id:78,cat:'Records',sp:'Chien',e:'🐕',t:'Le chien le plus vieux avait 31 ans',d:"Bobi, un chien de race Rafeiro do Alentejo au Portugal, est décédé en 2023 à l'âge de 31 ans — battant le record précédent de Bluey (29 ans, Australie, 1939)."},
+  {id:79,cat:'Records',sp:'Chat',e:'🐈',t:'Le chat le plus vieux avait 38 ans',d:"Creme Puff, une chatte d'Austin (Texas), est décédée en 2005 à 38 ans et 3 jours — un record Guinness. Son propriétaire lui servait du bacon, des œufs et de la crème glacée quotidiennement."},
+  {id:80,cat:'Records',sp:'Volaille',e:'🐔',t:'Le plus grand coq mesurait 91 cm',d:"La race Brahma géante produit des coqs pouvant dépasser 90 cm debout, pour un poids de 8 à 10 kg. Ces géants ont une croissance lente et sont principalement élevés pour leur viande."},
+  {id:81,cat:'Records',sp:'Porc',e:'🐖',t:'Le plus grand cochon pesait 1 157 kg',d:"Big Bill, un porc Large White du Tennessee (États-Unis), pesait 1 157 kg en 1933. Il mesurait 1,52 m au garrot et 2,74 m de longueur — un record jamais approché depuis."},
+  {id:82,cat:'Records',sp:'Mouton',e:'🐑',t:'La toison la plus lourde pesait 41 kg',d:"Shrek, un mérinos de Nouvelle-Zélande, avait évité la tonte pendant 6 ans. Sa toison de 41,1 kg, tondus en direct à la télévision en 2004, équivalait à 20 chandails adultes."},
+  {id:83,cat:'Records',sp:'Bovin',e:'🐄',t:'Les cornes les plus longues : 3,24 m',d:"Lurch, un bovin Watusi d'Alabama (États-Unis), détenait un record Guinness avec des cornes mesurant 3,24 m d'une extrémité à l'autre. Les Watusi sont élevés pour cette caractéristique spectaculaire."},
+  {id:84,cat:'Records',sp:'Caprin',e:'🐐',t:'La plus petite chèvre : 43 cm au garrot',d:"La race Pygmy africaine produit des individus adultes mesurant 43 à 60 cm au garrot. Des individus encore plus petits ont été obtenus par sélection génétique dans les élevages de miniatures."},
+  {id:85,cat:'Records',sp:'Cheval',e:'🐴',t:'Le plus grand cheval mesurait 2,19 m',d:"Sampson (renommé Mammoth), un shire gelding né en 1846 en Angleterre, mesurait 2,19 m au garrot et pesait environ 1 524 kg — le plus grand cheval jamais enregistré."},
+  {id:86,cat:'Records',sp:'Chien',e:'🐕',t:'La plus grande portée : 24 chiots',d:"Une Mastiff de Napoli britannique a donné naissance à 24 chiots viables en 2004, un record mondial Guinness. La taille normale d'une portée est de 6 à 8 chiots selon la race."},
+  {id:87,cat:'Records',sp:'Bovin',e:'🐄',t:'Le veau le plus lourd à la naissance : 113 kg',d:"Un veau charolais a été enregistré à 113 kg à la naissance en France. Le poids moyen est de 35 à 45 kg selon les races. Les dystocies sont fréquentes dans les races à viande."},
+  {id:88,cat:'Records',sp:'Porc',e:'🐖',t:'La portée porcine record : 37 porcelets vivants',d:"Une truie danoise a mis bas 37 porcelets en 2020, un record mondial. La taille de portée optimale en élevage est de 13 à 16 porcelets. Au-delà, les pertes de porcelets sont importantes."},
+  {id:89,cat:'Records',sp:'Chat',e:'🐈',t:'La plus grande portée féline : 19 chatons',d:"Une chatte birmane britannique a donné naissance à 19 chatons en 1970, dont 15 ont survécu. La portée moyenne est de 3 à 5 chatons, décroissant généralement avec l'âge de la mère."},
+  {id:90,cat:'Records',sp:'Volaille',e:'🐔',t:'Vol record d\'une poule : 13 secondes',d:"Les races domestiques ont perdu la capacité de voler sur de longues distances. Le record enregistré est de 13 secondes et 91,9 mètres. Les gallinacés sauvages volent 50 à 100 m en cas de danger."},
+  {id:91,cat:'Sens',sp:'Chien',e:'🐕',t:'Le chien perçoit les rayonnements UV',d:"Des études montrent que le cristallin canin transmet les UV contrairement au cristallin humain. Les chiens perçoivent des longueurs d'onde invisibles pour nous, utile pour suivre les pistes."},
+  {id:92,cat:'Sens',sp:'Chat',e:'🐈',t:'Les moustaches du chat mesurent la largeur du corps',d:"Les vibrisses (moustaches) du chat ont exactement la même largeur que son corps. Elles lui servent à évaluer si un passage est suffisamment large — un système de mesure intégré remarquable."},
+  {id:93,cat:'Sens',sp:'Cheval',e:'🐴',t:'Le cheval entend jusqu\'à 33 500 Hz',d:"La gamme auditive du cheval (55 à 33 500 Hz) est nettement supérieure à celle de l'humain (20 à 20 000 Hz). Ses grandes oreilles mobiles peuvent tourner de 180° pour localiser les sons."},
+  {id:94,cat:'Sens',sp:'Bovin',e:'🐄',t:'Les bovins voient en couleur (mais pas le rouge)',d:"Contrairement au mythe de la corrida, les bovins distinguent le bleu, le vert et le jaune, mais ne distinguent pas le rouge. Ce qui les excite dans la corrida, c'est le mouvement de la cape."},
+  {id:95,cat:'Sens',sp:'Chien',e:'🐕',t:'Le chien a un 6e sens thermique dans la truffe',d:"Des récepteurs thermiques dans la truffe froide et humide du chien peuvent détecter des variations infrarouges infimes. Des études de 2020 montrent qu'ils peuvent localiser des sources de chaleur animale à distance."},
+  {id:96,cat:'Sens',sp:'Volaille',e:'🐔',t:'Les poulets sont tétrachromates',d:"L'œil du poulet possède 4 types de cônes (rouge, vert, bleu, UV), contre 3 chez l'humain. Cette tétrachromatie leur permet de voir dans l'ultraviolet — utile pour évaluer l'état du plumage."},
+  {id:97,cat:'Sens',sp:'Chat',e:'🐈',t:'Le chat perçoit les ultrasons des souris',d:"Les souris communiquent en ultrasons (20–90 kHz). Le chat entend jusqu'à 79 kHz et peut localiser une source sonore à 70 cm avec une précision de 0,5 cm — une adaptation précise à sa proie."},
+  {id:98,cat:'Sens',sp:'Porc',e:'🐖',t:'Le porc a autant de gènes olfactifs que le chien',d:"Le porc possède 1 113 gènes olfactifs fonctionnels (vs 811 chez le chien, 396 chez l'humain). C'est pourquoi les cochons sont utilisés pour chercher des truffes depuis le Moyen Âge."},
+  {id:99,cat:'Sens',sp:'Mouton',e:'🐑',t:'Les brebis reconnaissent leurs agneaux à la voix',d:"Des études acoustiques montrent que les brebis identifient les bêlements individuels de leurs agneaux parmi des dizaines de voix similaires, même après plusieurs mois de séparation."},
+  {id:100,cat:'Sens',sp:'Bovin',e:'🐄',t:'Les bovins s\'alignent sur le champ magnétique terrestre',d:"L'analyse de 8 510 images satellites (Begall et al., 2008) montre que 60 à 70% des bovins s'alignent spontanément sur l'axe nord-sud — un sens magnétique probablement ancestral."},
+  {id:101,cat:'Reproduction',sp:'Chat',e:'🐈',t:'La chatte est à ovulation provoquée',d:"Contrairement à la plupart des mammifères, l'ovulation de la chatte n'est pas spontanée mais déclenchée par la saillie (stimulation cervicale). C'est pourquoi les chaleurs persistent jusqu'à l'accouplement."},
+  {id:102,cat:'Reproduction',sp:'Cheval',e:'🐴',t:'L\'embryon équin migre avant de s\'implanter',d:"L'embryon équin « migre » dans l'utérus pendant 16 jours avant de s'implanter, signalant sa présence pour bloquer le retour des chaleurs. Une particularité unique chez les mammifères domestiques."},
+  {id:103,cat:'Reproduction',sp:'Porc',e:'🐖',t:'Les porcelets établissent leur hiérarchie en 24h',d:"Chaque porcelet s'approprie une mamelle exclusive dans les 24 premières heures. Les mamelons antérieurs, plus productifs, font l'objet d'une compétition intense et d'une hiérarchie stable pour toute la lactation."},
+  {id:104,cat:'Reproduction',sp:'Chien',e:'🐕',t:'La chienne est monoœstrale annuelle',d:"Contrairement à la plupart des femelles domestiques, la chienne n'entre en chaleur que 1 à 2 fois par an. Entre deux chaleurs, elle traverse un long anœstrus de 4 à 7 mois."},
+  {id:105,cat:'Reproduction',sp:'Volaille',e:'🐔',t:'Un seul accouplement peut fertiliser 15 œufs',d:"La poule stocke le sperme dans des glandes utéro-vaginales jusqu'à 3 semaines. Un seul accouplement peut donc féconder 10 à 15 œufs successifs — une adaptation à la vie dans des groupes polygames."},
+];
+
+let cf='all', cs='';
+function renderGrid(){
+  const grid=document.getElementById('ag');
+  const cnt=document.getElementById('vis-count');
+  const q=cs.toLowerCase();
+  const f=AN.filter(a=>(cf==='all'||a.cat===cf)&&(!q||a.t.toLowerCase().includes(q)||a.d.toLowerCase().includes(q)||a.sp.toLowerCase().includes(q)));
+  cnt.textContent=f.length;
+  grid.innerHTML=f.map(a=>`<div class="anecdote-card reveal">
+    <div class="ac-top"><span class="ac-emoji">${a.e}</span><div><div class="ac-cat">${a.cat}</div><div class="ac-sp">${a.sp}</div></div></div>
+    <h4>${a.t}</h4>
+    <p>${a.d}</p>
+    <div class="ac-footer">
+      <span class="num-badge">#${String(a.id).padStart(3,'0')}</span>
+      <div class="share-btns">
+        <button class="share-btn" onclick="shr(${a.id},'tw')" title="Twitter">𝕏</button>
+        <button class="share-btn" onclick="shr(${a.id},'wa')" title="WhatsApp">💬</button>
+        <button class="share-btn" onclick="shr(${a.id},'cp')" title="Copier">📋</button>
+      </div>
+    </div>
+  </div>`).join('');
+  const io2=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);}});},{threshold:.05});
+  grid.querySelectorAll('.reveal').forEach(el=>io2.observe(el));
+}
+function setFilter(cat,btn){cf=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrid();}
+function filterCards(){cs=document.getElementById('s-input').value;renderGrid();}
+function showRandom(){
+  const a=AN[Math.floor(Math.random()*AN.length)];
+  const d=document.getElementById('rcard');
+  d.style.opacity='0';
+  setTimeout(()=>{
+    d.innerHTML=`<span class="re">${a.e}</span><span class="rc">${a.cat} · ${a.sp}</span><span class="rt">${a.t}</span><p class="rp">${a.d}</p>`;
+    d.style.transition='all .4s';d.style.opacity='1';
+  },200);
+}
+function shr(id,p){
+  const a=AN.find(x=>x.id===id);
+  const txt=`🐾 Le savais-tu ? ${a.t}\n\n${a.d.slice(0,200)}...\n\n— VetAnat`;
+  if(p==='tw')window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt.slice(0,280))}`,'_blank');
+  else if(p==='wa')window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');
+  else{navigator.clipboard.writeText(txt).then(()=>{const t=document.getElementById('toast');t.textContent='Copié !';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);});}
+}
+renderGrid();
+showRandom();
+</script>
+</body></html>

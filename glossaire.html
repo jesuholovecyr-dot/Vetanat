@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossaire Anatomique | VetAnat</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.alpha-bar { display:flex; gap:0.3rem; flex-wrap:wrap; margin-bottom:2rem; }
+.alpha-btn { width:36px;height:36px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-2); font-family:var(--font-display); font-size:0.85rem; font-weight:700; cursor:pointer; color:var(--text-secondary); transition:all 0.2s; }
+.alpha-btn.active, .alpha-btn:hover { background:var(--teal-600); color:#fff; border-color:var(--teal-600); }
+.alpha-btn:disabled { opacity:0.3; cursor:default; }
+.glossary-search { display:flex; gap:0.75rem; margin-bottom:2rem; background:var(--surface-1); border:1.5px solid var(--border); border-radius:var(--radius-full); padding:0.6rem 0.6rem 0.6rem 1.25rem; align-items:center; }
+.glossary-search input { flex:1; border:none; outline:none; background:transparent; font-family:var(--font-body); font-size:0.95rem; color:var(--text-primary); }
+.glossary-section { margin-bottom:3rem; }
+.glossary-letter { font-family:var(--font-display); font-size:2rem; font-weight:800; color:var(--teal-600); border-bottom:2px solid var(--teal-200); padding-bottom:0.4rem; margin-bottom:1.25rem; }
+[data-theme="dark"] .glossary-letter { color:var(--teal-300); border-color:rgba(46,196,186,0.2); }
+.glossary-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1rem; }
+.glossary-entry { background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.1rem 1.25rem; transition:box-shadow 0.2s; }
+.glossary-entry:hover { box-shadow:var(--shadow-md); }
+.glossary-entry .term { font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--text-primary); margin-bottom:0.25rem; }
+.glossary-entry .term-latin { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); font-style:italic; }
+.glossary-entry .def { font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin-top:0.35rem; }
+.glossary-entry .cat-badge { font-size:0.68rem; font-family:var(--font-mono); padding:0.1rem 0.5rem; border-radius:var(--radius-full); border:1px solid var(--border); color:var(--text-muted); margin-top:0.5rem; display:inline-block; }
+.count-info { font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem; }
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <span class="tag">Référence</span>
+      <h1>📖 Glossaire Anatomique</h1>
+      <p>Définitions des termes anatomiques vétérinaires. Recherchez par lettre ou par mot-clé.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="glossary-search reveal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal-500)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="glos-search" placeholder="Rechercher un terme…" oninput="filterGlossary()">
+      </div>
+      <div class="alpha-bar reveal" id="alpha-bar"></div>
+      <p class="count-info"><strong id="glos-count"></strong> termes affichés</p>
+      <div id="glossary-output"></div>
+    </div>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script>
+const TERMS = [
+  {term:"Abomasum",       latin:"Abomasum",          cat:"Digestif",    def:"Quatrième et seul compartiment glandulaire de l'estomac des ruminants. Analogue à l'estomac des monogastriques."},
+  {term:"Anastomose",     latin:"Anastomosis",        cat:"Vasculaire",  def:"Communication entre deux vaisseaux sanguins. Permet le maintien de la circulation en cas d'obstruction d'un vaisseau."},
+  {term:"Anœstrus",       latin:"Anoestrus",          cat:"Repro",       def:"Période de repos sexuel entre deux cycles œstraux. Particulièrement longue chez la chienne (4–7 mois)."},
+  {term:"Appareil suspen.",latin:"App. suspensorius", cat:"Locomoteur",  def:"Système de verrouillage passif des membres du cheval permettant le repos debout sans contraction musculaire active."},
+  {term:"Arythmie sinusale",latin:"Arrhythmia sinusalis",cat:"Cardio",  def:"Variation normale de la fréquence cardiaque avec la respiration chez le chien sain. Signe de bonne santé cardiaque."},
+  {term:"Atrium",         latin:"Atrium",             cat:"Cardio",      def:"Cavité supérieure du cœur recevant le sang veineux (atrium droit) ou le sang artérialisé pulmonaire (atrium gauche)."},
+  {term:"Baculum",        latin:"Os penis",           cat:"Reproducteur",def:"Os pénien présent chez le chien mâle. Facilite l'intromission et l'accouplement prolongé (coït bloqué)."},
+  {term:"Bile",           latin:"Bilis",              cat:"Digestif",    def:"Liquide digestif produit par le foie. Émulsifie les graisses dans l'intestin grêle. Excrété via la vésicule biliaire (ou directement chez le cheval)."},
+  {term:"Brachyodonte",   latin:"Brachyodontes",      cat:"Ostéologie",  def:"Dent à couronne basse, à racines fermées. Typique des carnivores (chien, chat). S'use avec l'âge sans possibilité de remplacement."},
+  {term:"Bulbus glandis",  latin:"Bulbus glandis",    cat:"Reproducteur",def:"Renflement érectile à la base du gland du chien. Son gonflement lors de l'accouplement bloque le coïtus (tie ou coït bloqué) pendant 15–30 min."},
+  {term:"Caecum",         latin:"Caecum",             cat:"Digestif",    def:"Cul-de-sac intestinal à la jonction de l'intestin grêle et du côlon. Très développé chez le cheval (~30 L) où il sert de chambre de fermentation."},
+  {term:"Caillette",      latin:"Abomasum",           cat:"Digestif",    def:"Synonyme d'abomasum. Quatrième poche de l'estomac des ruminants. Seul compartiment sécrétant des sucs gastriques enzymatiques."},
+  {term:"Cardia",         latin:"Cardia",             cat:"Digestif",    def:"Sphincter entre l'œsophage et l'estomac. Très puissant chez le cheval, expliquant son incapacité à vomir."},
+  {term:"Carnassière",    latin:"Dens sectorius",     cat:"Ostéologie",  def:"Dent spécialisée dans la section des tissus (viande, tendons). Chez le chien : P4 supérieure et M1 inférieure."},
+  {term:"Caroncule",      latin:"Carunculus uterinus",cat:"Reproducteur",def:"Structure vasculaire de l'utérus des ruminants. S'associe au cotylédon fœtal pour former le placentome."},
+  {term:"Cotylédon",      latin:"Cotyledon",          cat:"Reproducteur",def:"Structure fœtale du placenta des ruminants, s'articulant avec la caroncule maternelle pour former le placentome."},
+  {term:"Cryptorchidie",  latin:"Cryptorchismus",     cat:"Reproducteur",def:"Rétention d'un ou deux testicules dans la cavité abdominale ou le canal inguinal. Fréquente chez le chien. Les testicules cryptorches sont à risque de torsion et de tumeur."},
+  {term:"Diverticulose",  latin:"Diverticulosis",     cat:"Digestif",    def:"Présence de diverticules (sacs) dans la paroi intestinale. Le porc possède un diverticule ventriculaire gastrique unique."},
+  {term:"Dolichocéphale", latin:"Dolichocephalus",    cat:"Ostéologie",  def:"Crâne allongé, à index céphalique faible. Caractérise le cheval, le greyhound, le lévrier. Opposé : brachycéphale."},
+  {term:"Ergot",          latin:"Spina calcis",        cat:"Locomoteur",  def:"Vestige du pouce (doigt I) présent au membre antérieur du chien. Certaines races en ont également aux postérieurs."},
+  {term:"Feuillet",       latin:"Omasum",             cat:"Digestif",    def:"Troisième poche de l'estomac des ruminants, à paroi feuilletée (laminaire). Réabsorbe l'eau et les acides gras volatils."},
+  {term:"Formule dentaire",latin:"Formula dentalis",  cat:"Ostéologie",  def:"Notation abrégée du nombre de dents par type (I/C/P/M) pour une demi-mâchoire. Le total s'obtient en multipliant par 2."},
+  {term:"Gésier",         latin:"Ventriculus muscularis",cat:"Digestif", def:"Estomac musculaire des oiseaux capable de broyer les grains mécaniquement. Contient des graviers ingérés volontairement (gastrolithes)."},
+  {term:"Gubernaculum",   latin:"Gubernaculum testis",cat:"Reproducteur",def:"Ligament guidant la descente du testicule de la cavité abdominale vers le scrotum lors du développement fœtal et néonatal."},
+  {term:"Hématocrite",    latin:"Haematocrit",        cat:"Cardio",      def:"Proportion de globules rouges dans le sang total (%). Normal chez le chien : 37–55%. Un Ht < 25% définit une anémie sévère."},
+  {term:"Hypsodonte",     latin:"Hypsodons",          cat:"Ostéologie",  def:"Dent à couronne haute, s'usant progressivement. Typique des herbivores (équidés, ruminants). Permet de résister à l'abrasion des végétaux."},
+  {term:"Intestin grêle", latin:"Intestinum tenue",   cat:"Digestif",    def:"Segment du tube digestif comprenant duodénum, jéjunum, iléon. Principal siège de la digestion enzymatique et de l'absorption des nutriments."},
+  {term:"Jabot",          latin:"Ingluvies",          cat:"Digestif",    def:"Diverticule de l'œsophage des oiseaux servant de réservoir alimentaire temporaire avant la digestion dans le proventricule et le gésier."},
+  {term:"Lacertus fibrosus",latin:"Lacertus fibrosus",cat:"Locomoteur",  def:"Corde tendineuse chez le cheval reliant le biceps brachial à l'extenseur commun des doigts. Permet l'extension passive du carpe — adaptation à la station debout."},
+  {term:"Ligament suspenseur",latin:"Lig. suspensorium",cat:"Locomoteur",def:"Ligament équin supportant le boulet et les phalanges. Stocke l'énergie élastique lors de l'appui et la restitue à la phase propulsive."},
+  {term:"Membrane nictitante",latin:"Membrana nictitans",cat:"Sens",    def:"Troisième paupière des carnivores (chien, chat). Voile translucide protecteur. Son prolapsus peut indiquer une maladie systémique (syndrome de Horner)."},
+  {term:"Myostatine",     latin:"GDF-8",              cat:"Myologie",    def:"Facteur de croissance inhibant la prolifération musculaire. La mutation du gène GDF8 abolit cette inhibition → double musculature (ex : Blanc-Bleu Belge)."},
+  {term:"Nidifuge",       latin:"Nidifugus",          cat:"Comportement",def:"Qualifie un nouveau-né capable de quitter le nid (ou de se déplacer) peu après la naissance. Exemple : poulain (court en 2h), agneau (debout en 30 min)."},
+  {term:"Os stylet",      latin:"Os styloideum",      cat:"Locomoteur",  def:"Vestige des doigts II et IV du cheval (canon latéral). Os fin longeant le canon (MCIII) sans contact avec le sol."},
+  {term:"Ovulation provoquée",latin:"Ovulatio provocata",cat:"Repro",   def:"Mécanisme ovulatoire déclenché par la saillie. Propre à la chatte et à la lapine. L'ovulation survient 24–48h après la stimulation cervicale."},
+  {term:"Péricardite traumatique",latin:"Pericarditis traumatica",cat:"Cardio",def:"Inflammation du péricarde causée par un corps étranger (fil, clou) perforant le réseau chez le bovin. Potentiellement mortelle."},
+  {term:"Placentome",     latin:"Placentoma",         cat:"Repro",       def:"Structure d'attachement placentaire propre aux ruminants. Union entre la caroncule maternelle et le cotylédon fœtal — échanges nutritifs et gazeux."},
+  {term:"Proventricule",  latin:"Proventriculus",     cat:"Digestif",    def:"Estomac glandulaire des oiseaux sécrétant les enzymes digestives (pepsine, HCl). Situé entre le jabot et le gésier."},
+  {term:"Psalterium",     latin:"Omasum",             cat:"Digestif",    def:"Synonyme de feuillet. Troisième compartiment stomacal des ruminants à paroi en lames parallèles."},
+  {term:"Rumen",          latin:"Rumen",              cat:"Digestif",    def:"Premier et plus grand compartiment de l'estomac des ruminants (~150 L chez la vache). Chambre de fermentation microbienne anaérobie des fibres."},
+  {term:"Réseau",         latin:"Reticulum",          cat:"Digestif",    def:"Deuxième compartiment stomacal des ruminants, en forme de bonnet. Filtre les ingesta et déclenche les contractions de régurgitation pour la rumination."},
+  {term:"Sabot",          latin:"Ungula",             cat:"Locomoteur",  def:"Étui corné encapsulant le doigt III du cheval. Composé d'une paroi, d'une sole et d'une fourchette. Protège les structures internes et absorbe les chocs."},
+  {term:"Sacs aériens",   latin:"Sacci pneumatici",   cat:"Respiratoire",def:"9 sacs membraneux chez les oiseaux connectés au système respiratoire. Servent de soufflets assurant un flux d'air unidirectionnel à travers les poumons."},
+  {term:"Tapetum lucidum",latin:"Tapetum lucidum",    cat:"Sens",        def:"Couche réflective derrière la rétine des carnivores et équidés. Réfléchit la lumière non absorbée → amplification de la sensibilité nocturne."},
+  {term:"Taurine",        latin:"Acidum tauricum",    cat:"Biochimie",   def:"Acide aminé soufré indispensable au chat. Déficit → cardiomyopathie dilatée + dégénérescence rétinienne. Le chat ne peut pas le synthétiser endogènement."},
+  {term:"Testicule ectopique",latin:"Testis ectopicus",cat:"Repro",     def:"Testicule situé en dehors de son trajet de descente normal (ni scrotal ni inguinal). Distinct de la cryptorchidie."},
+  {term:"TVG",            latin:"Dilatatio-volvulus",  cat:"Digestif",   def:"Dilatation-Torsion Gastrique : urgence vitale du chien (grandes races). L'estomac se dilate puis tourne sur lui-même → nécrose ischémique en quelques heures."},
+  {term:"Unguligrade",    latin:"Unguligradus",        cat:"Locomoteur",  def:"Mode de marche sur le bout des doigts recouverts d'un sabot. Caractérise le cheval (1 doigt), les bovins et les porcins (2–4 doigts)."},
+  {term:"Vésicule biliaire",latin:"Vesica biliaris",  cat:"Digestif",   def:"Réservoir de bile situé sous le foie. Absente chez le cheval (bile excrétée en continu). Présente chez chien, chat, bovins, porcins."},
+  {term:"Vibrisses",      latin:"Vibrissae",           cat:"Sens",       def:"Moustaches sensitives du chat et du chien. Aussi longues que la largeur du corps. Perçoivent les courants d'air et aident à évaluer la largeur des passages."},
+  {term:"Voméronasal",    latin:"Organum vomeronasale",cat:"Sens",      def:"Organe de Jacobson : structure chimiosensorielle détectant les phéromones. Présent chez le chien, le chat, le cheval (réflexe de Flehmen)."},
+  {term:"Xénogreffe",     latin:"Xenotransplantatio",  cat:"Biomed",    def:"Greffe d'organe ou de tissu d'une espèce à une autre. Ex : valves cardiaques porcines utilisées en chirurgie cardiaque humaine."},
+];
+
+let currentLetter = 'all';
+
+function renderGlossary(items) {
+  const q = document.getElementById('glos-search').value.toLowerCase();
+  const filtered = items.filter(t =>
+    (currentLetter==='all' || t.term[0].toUpperCase()===currentLetter) &&
+    (!q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q))
+  );
+  document.getElementById('glos-count').textContent = filtered.length;
+
+  // group by first letter
+  const groups = {};
+  filtered.forEach(t => {
+    const l = t.term[0].toUpperCase();
+    if (!groups[l]) groups[l] = [];
+    groups[l].push(t);
+  });
+
+  document.getElementById('glossary-output').innerHTML = Object.keys(groups).sort().map(l => `
+    <div class="glossary-section" id="section-${l}">
+      <div class="glossary-letter">${l}</div>
+      <div class="glossary-grid">
+        ${groups[l].map(t=>`
+          <div class="glossary-entry">
+            <div class="term">${t.term}</div>
+            <div class="term-latin">${t.latin}</div>
+            <div class="def">${t.def}</div>
+            <span class="cat-badge">${t.cat}</span>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function buildAlpha() {
+  const letters = [...new Set(TERMS.map(t=>t.term[0].toUpperCase()))].sort();
+  const bar = document.getElementById('alpha-bar');
+  bar.innerHTML = `<button class="alpha-btn active" onclick="setAlpha('all',this)">Tous</button>` +
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l =>
+      `<button class="alpha-btn ${letters.includes(l)?'':'disabled'}" ${letters.includes(l)?`onclick="setAlpha('${l}',this)"`:'disabled'}>${l}</button>`
+    ).join('');
+}
+
+function setAlpha(l, btn) {
+  currentLetter = l;
+  document.querySelectorAll('.alpha-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGlossary(TERMS);
+}
+
+function filterGlossary() { renderGlossary(TERMS); }
+
+buildAlpha();
+renderGlossary(TERMS);
+</script>
+</body>
+</html>

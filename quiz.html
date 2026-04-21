@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Quiz Anatomie Vétérinaire | VetAnat</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero-quiz{padding:calc(var(--nav-h)+3.5rem) 0 3rem;background:linear-gradient(135deg,#0a2e2e,var(--teal-600));color:#fff;text-align:center;}
+.config-section{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;}
+.config-section h4{margin-bottom:1rem;color:var(--teal-700);font-size:1rem;}
+.options-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+.opt-pill{padding:.4rem 1rem;border-radius:var(--radius-full);cursor:pointer;background:var(--surface-2);border:1.5px solid var(--border);font-size:.83rem;font-weight:500;color:var(--text-secondary);transition:all .2s;user-select:none;}
+.opt-pill.active{background:var(--teal-500);color:#fff;border-color:var(--teal-500);}
+.quiz-area{display:none;max-width:720px;margin:0 auto;}
+.quiz-area.active{display:block;}
+.progress-info{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-muted);margin-bottom:.5rem;}
+.progress-track{height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal-400),#4ade80);border-radius:3px;transition:width .4s;}
+.question-card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2.5rem;margin:1.5rem 0;}
+.q-meta{display:flex;gap:.75rem;margin-bottom:1.25rem;align-items:center;flex-wrap:wrap;}
+.q-text{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--text-primary);line-height:1.4;margin-bottom:1.75rem;}
+.answers-grid{display:flex;flex-direction:column;gap:.75rem;}
+.answer-btn{padding:1rem 1.25rem;border-radius:var(--radius-md);background:var(--surface-2);border:1.5px solid var(--border);text-align:left;font-family:var(--font-body);font-size:.9rem;color:var(--text-primary);cursor:pointer;display:flex;align-items:center;gap:.75rem;transition:all .2s;}
+.answer-btn:hover:not(.disabled){background:var(--teal-50);border-color:var(--teal-300);color:var(--teal-700);}
+.answer-btn.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d;font-weight:500;}
+.answer-btn.wrong{border-color:#dc2626;background:#fff1f2;color:#b91c1c;}
+.answer-btn.disabled{cursor:default;}
+.answer-letter{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-0);border:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;font-weight:600;}
+.feedback-box{border-radius:var(--radius-md);padding:1rem 1.25rem;margin-top:1.25rem;font-size:.88rem;line-height:1.65;display:none;}
+.feedback-box.correct{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;}
+.feedback-box.wrong{background:#fff1f2;border:1px solid #fecdd3;color:#be123c;}
+.feedback-box.show{display:block;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;}
+.timer-badge{background:var(--surface-3);border:1px solid var(--border);padding:.4rem .9rem;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:.85rem;color:var(--text-secondary);}
+.results-area{display:none;max-width:650px;margin:0 auto;text-align:center;}
+.results-area.active{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;margin:0 auto 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid var(--teal-400);background:linear-gradient(135deg,var(--teal-50),var(--surface-1));box-shadow:0 0 40px rgba(13,138,130,.2);}
+.score-num{font-family:var(--font-display);font-size:2.8rem;font-weight:800;color:var(--teal-600);line-height:1;}
+.score-denom{font-size:.9rem;color:var(--text-muted);}
+.score-pct{font-family:var(--font-mono);font-size:.8rem;color:var(--teal-500);}
+.results-breakdown{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;text-align:left;}
+.rb-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.88rem;}
+.rb-row:last-child{border:none;}
+.rb-val.good{color:#16a34a;font-weight:600;}.rb-val.bad{color:#dc2626;font-weight:600;}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<main>
+<section class="hero-quiz">
+  <div class="container">
+    <span class="tag">Outil pédagogique</span>
+    <h1 style="color:#fff;margin:.75rem 0 .5rem;">🎯 Quiz Anatomie</h1>
+    <p style="color:rgba(255,255,255,.7);max-width:500px;margin:0 auto;">Testez vos connaissances en anatomie comparée vétérinaire. QCM avec correction et explications détaillées.</p>
+  </div>
+</section>
+<section class="section"><div class="container">
+
+  <!-- CONFIG -->
+  <div id="quiz-config" style="max-width:700px;margin:0 auto;">
+    <div class="section-header reveal" style="margin-bottom:2rem;">
+      <span class="tag">Configuration</span><h2>Personnalisez votre quiz</h2>
+    </div>
+    <div class="config-section reveal">
+      <h4>🐾 Filtrer par espèce</h4>
+      <div class="options-row" id="filter-species">
+        <span class="opt-pill active" data-val="all">Toutes</span>
+        <span class="opt-pill" data-val="Chien">🐕 Chien</span>
+        <span class="opt-pill" data-val="Chat">🐈 Chat</span>
+        <span class="opt-pill" data-val="Bovin">🐄 Bovin</span>
+        <span class="opt-pill" data-val="Ovin">🐑 Ovin</span>
+        <span class="opt-pill" data-val="Porc">🐖 Porc</span>
+        <span class="opt-pill" data-val="Volaille">🐔 Volaille</span>
+        <span class="opt-pill" data-val="Cheval">🐴 Cheval</span>
+      </div>
+    </div>
+    <div class="config-section reveal">
+      <h4>🏗️ Filtrer par système</h4>
+      <div class="options-row" id="filter-system">
+        <span class="opt-pill active" data-val="all">Tous</span>
+        <span class="opt-pill" data-val="Digestif">Digestif</span>
+        <span class="opt-pill" data-val="Respiratoire">Respiratoire</span>
+        <span class="opt-pill" data-val="Cardiovasculaire">Cardio</span>
+        <span class="opt-pill" data-val="Locomoteur">Locomoteur</span>
+        <span class="opt-pill" data-val="Reproducteur">Reproducteur</span>
+        <span class="opt-pill" data-val="Nerveux">Nerveux</span>
+      </div>
+    </div>
+    <div class="config-section reveal">
+      <h4>🔢 Nombre de questions</h4>
+      <div class="options-row" id="filter-count">
+        <span class="opt-pill" data-val="10">10 questions</span>
+        <span class="opt-pill active" data-val="20">20 questions</span>
+        <span class="opt-pill" data-val="30">30 questions</span>
+        <span class="opt-pill" data-val="all">Toutes</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <button class="btn btn-primary btn-lg" onclick="startQuiz()">🚀 Démarrer le quiz</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-area" id="quiz-area">
+    <div style="margin-bottom:2rem;">
+      <div class="progress-info">
+        <span id="q-counter">Question 1 / 20</span>
+        <span id="q-score-live">Score : 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="question-card" id="question-card">
+      <div class="q-meta" id="q-meta"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="answers-grid" id="answers-grid"></div>
+      <div class="feedback-box" id="feedback-box"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-outline" onclick="confirmQuit()">Abandonner</button>
+      <span class="timer-badge" id="timer-badge">⏱ 00:00</span>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>Suivante →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-area" id="results-area">
+    <div class="score-circle">
+      <span class="score-num" id="res-score">0</span>
+      <span class="score-denom" id="res-total">/ 20</span>
+      <span class="score-pct" id="res-pct">0%</span>
+    </div>
+    <div style="font-size:2.5rem;margin-bottom:.5rem;" id="res-grade">🎉</div>
+    <div style="font-size:1.1rem;font-weight:600;margin-bottom:.25rem;" id="res-msg"></div>
+    <div style="font-size:.9rem;color:var(--text-muted);margin-bottom:2rem;" id="res-sub"></div>
+    <div class="results-breakdown" id="results-breakdown"></div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="startOver()">🔁 Recommencer</button>
+      <button class="btn btn-outline" onclick="backToConfig()">⚙️ Modifier</button>
+    </div>
+  </div>
+
+</div></section>
+</main>
+<script src="nav.js"></script>
+<script>
+const ALL_Q=[
+  {id:1,species:'Bovin',system:'Digestif',q:"Combien de compartiments stomacaux possède un ruminant adulte ?",opts:["2","3","4","5"],ans:2,expl:"Les ruminants ont 4 compartiments : rumen (panse), réseau (bonnet), feuillet (psalterium) et caillette (abomasum)."},
+  {id:2,species:'Cheval',system:'Digestif',q:"Pourquoi le cheval ne peut-il pas vomir ?",opts:["Absence d'estomac","Cardia très puissant","Diaphragme rigide","Absence de vésicule biliaire"],ans:1,expl:"Le cardia équin est un sphincter très puissant à angle d'insertion prononcé, rendant la régurgitation physiologiquement impossible."},
+  {id:3,species:'Cheval',system:'Digestif',q:"Où se produit la fermentation des fibres chez le cheval ?",opts:["Estomac","Intestin grêle","Cæcum et côlon","Duodénum"],ans:2,expl:"Le cheval est un fermenteur postgastrique : son cæcum (~30 L) et son côlon dorsal (~60 L) hébergent la flore microbienne fermentaire."},
+  {id:4,species:'Bovin',system:'Digestif',q:"Quel compartiment stomacal bovin est le véritable estomac glandulaire ?",opts:["Rumen","Réseau","Feuillet","Caillette"],ans:3,expl:"La caillette (abomasum) est le seul compartiment glandulaire, analogue à l'estomac des monogastriques."},
+  {id:5,species:'Volaille',system:'Digestif',q:"Quel organe du poulet broie mécaniquement les grains ?",opts:["Jabot","Proventricule","Gésier","Intestin grêle"],ans:2,expl:"Le gésier est un estomac musculaire capable de broyer les grains avec une force de 30 kg. De petits cailloux y servent de meules."},
+  {id:6,species:'Porc',system:'Digestif',q:"Comment qualifie-t-on le régime alimentaire naturel du porc ?",opts:["Herbivore","Carnivore strict","Omnivore","Insectivore"],ans:2,expl:"Le porc est omnivore, capable de digérer aussi bien des végétaux que des protéines animales, ce qui le rapproche nutritionnellement de l'humain."},
+  {id:7,species:'Chien',system:'Digestif',q:"Quel est le ratio intestin / longueur corporelle chez le chien ?",opts:["2:1","6:1","20:1","35:1"],ans:1,expl:"Ratio ~6:1 chez le chien, contre ~20:1 chez les herbivores. Ce tube court est adapté à la digestion rapide des protéines animales."},
+  {id:8,species:'Bovin',system:'Digestif',q:"Quel est le volume approximatif du rumen d'une vache adulte ?",opts:["20-30 L","50-80 L","100-150 L","200-300 L"],ans:2,expl:"Le rumen peut contenir 100 à 150 L chez une vache adulte, hébergeant plus de 10 milliards de bactéries par millilitre."},
+  {id:9,species:'Chat',system:'Cardiovasculaire',q:"Quelle est la fréquence cardiaque normale au repos chez le chat ?",opts:["40-70 bpm","60-90 bpm","120-240 bpm","300+ bpm"],ans:2,expl:"La FC du chat au repos est de 120 à 240 bpm — plus élevée que chez le chien (60-140 bpm) en raison d'un métabolisme de base supérieur."},
+  {id:10,species:'Cheval',system:'Cardiovasculaire',q:"Le cheval possède-t-il une vésicule biliaire ?",opts:["Oui, très volumineuse","Oui, petite","Non","Seulement chez la jument"],ans:2,expl:"Le cheval est dépourvu de vésicule biliaire. La bile est excrétée en continu dans le duodénum, imposant une alimentation fractionnée."},
+  {id:11,species:'Cheval',system:'Locomoteur',q:"Sur combien de doigts marche le cheval ?",opts:["1","2","3","4"],ans:0,expl:"Le cheval marche sur un seul doigt (le doigt III — majeur), encapsulé dans le sabot. Les doigts II et IV sont réduits à des vestiges osseux."},
+  {id:12,species:'Bovin',system:'Locomoteur',q:"Combien de doigts fonctionnels porteurs un bovin possède-t-il par membre ?",opts:["1","2","3","4"],ans:1,expl:"Les bovins ont 4 doigts (II, III, IV, V) mais seuls les doigts III et IV forment les onglons porteurs. Les doigts II et V sont vestigiaux."},
+  {id:13,species:'Cheval',system:'Locomoteur',q:"Quelle est la formule vertébrale du cheval ?",opts:["C7-T13-L6-S3","C7-T18-L6-S5","C7-T16-L5-S4","C6-T18-L5-S5"],ans:1,expl:"La formule vertébrale du cheval est C7-T18-L6-S5 avec 18 vertèbres thoraciques — plus que tout autre mammifère domestique courant."},
+  {id:14,species:'Chien',system:'Locomoteur',q:"Quelle particularité présente la clavicule du chien ?",opts:["Très développée","Double","Vestigiale ou absente","Articulée avec le sternum"],ans:2,expl:"La clavicule du chien est vestigiale ou absente. Cela permet aux épaules de se rapprocher et augmente la longueur de foulée au galop."},
+  {id:15,species:'Chat',system:'Locomoteur',q:"Qu'est-ce qui permet au chat de rétracter ses griffes ?",opts:["Muscle extenseur seul","Ligaments élastiques + fléchisseurs profonds","Os rétractile","Cartilage spécial"],ans:1,expl:"Des ligaments élastiques maintiennent les griffes rétractées au repos. La contraction du muscle fléchisseur profond des doigts les extrait."},
+  {id:16,species:'Volaille',system:'Respiratoire',q:"Combien de sacs aériens le poulet possède-t-il ?",opts:["2","5","9","12"],ans:2,expl:"Les oiseaux ont 9 sacs aériens qui servent de soufflets. L'air circule de façon unidirectionnelle à travers les poumons sur deux cycles respiratoires."},
+  {id:17,species:'Chat',system:'Reproducteur',q:"Comment l'ovulation se déclenche-t-elle chez la chatte ?",opts:["Spontanément","Par photopériode","Par saillie (ovulation provoquée)","Par alimentation"],ans:2,expl:"La chatte est à ovulation provoquée : la saillie stimule les récepteurs cervicaux, déclenchant un signal neuroendocrinien qui provoque l'ovulation dans les 24-48h."},
+  {id:18,species:'Chien',system:'Reproducteur',q:"Combien de fois par an la chienne entre-t-elle en chaleur ?",opts:["1-2 fois","3-4 fois","Tous les mois","En continu"],ans:0,expl:"La chienne est mono- ou dioestrale, entrant en chaleur 1 à 2 fois par an. Entre deux œstrus, elle traverse un long anœstrus de 4 à 7 mois."},
+  {id:19,species:'Bovin',system:'Reproducteur',q:"Quel type de placenta possède la vache ?",opts:["Diffus","Zonaire","Cotylédonaire","Discoïdal"],ans:2,expl:"La vache a un placenta cotylédonaire : l'attachement se fait sur des placentomes (caroncules utérines + cotylédons fœtaux)."},
+  {id:20,species:'Cheval',system:'Reproducteur',q:"Quelle est la durée de gestation approximative de la jument ?",opts:["~280 jours","~114 jours","~340 jours","~63 jours"],ans:2,expl:"La gestation de la jument dure environ 340 jours (11 mois). Le poulain est nidifuge et peut courir en moins de 3 heures après la naissance."},
+  {id:21,species:'Chien',system:'Nerveux',q:"Combien de millions de récepteurs olfactifs possède le chien ?",opts:["5 millions","50 millions","300 millions","1 milliard"],ans:2,expl:"Le chien a ~300 millions de récepteurs olfactifs (vs 5 millions chez l'humain). Sa muqueuse olfactive couvre 130 cm², 40× plus développée que la nôtre."},
+  {id:22,species:'Chat',system:'Nerveux',q:"Quelle structure amplifie la vision nocturne du chat ?",opts:["Rétine plus grande","Tapetum lucidum","Plus de cônes","Cristallin spécial"],ans:1,expl:"Le tapetum lucidum est une couche réflective derrière la rétine qui réfléchit la lumière non absorbée — c'est ce qui fait briller les yeux des chats la nuit."},
+  {id:23,species:'Volaille',system:'Nerveux',q:"Combien de types de cônes la rétine du poulet possède-t-elle ?",opts:["2","3","4","6"],ans:2,expl:"Le poulet est tétrachromate : 4 types de cônes (rouge, vert, bleu, UV) lui permettent de voir dans l'ultraviolet, utile pour évaluer l'état du plumage."},
+  {id:24,species:'Porc',system:'Locomoteur',q:"Combien de paires de côtes le porc possède-t-il ?",opts:["13","14-15","16","18"],ans:1,expl:"Le porc possède 14 à 15 paires de côtes — plus que la plupart des autres mammifères domestiques (13 chez le chien, 18 chez le cheval)."},
+  {id:25,species:'Cheval',system:'Cardiovasculaire',q:"Quel rôle joue la rate du cheval à l'effort ?",opts:["Filtre les toxines","Libère des érythrocytes en réserve","Régule la pression","Stocke le glucose"],ans:1,expl:"La rate équine se contracte à l'effort, libérant jusqu'à 12 L de sang riche en érythrocytes dans la circulation — augmentant le transport d'O₂ de 30 à 50%."},
+  {id:26,species:'Chat',system:'Digestif',q:"Pourquoi la carence en taurine est-elle grave chez le chat ?",opts:["Perte du poil","Cardiomyopathie dilatée + dégénérescence rétinienne","Calculs urinaires","Obésité"],ans:1,expl:"Le chat ne peut pas synthétiser la taurine. Une carence provoque une cardiomyopathie dilatée et une dégénérescence rétinienne progressive, potentiellement mortelles."},
+  {id:27,species:'Bovin',system:'Nerveux',q:"À quelle découverte l'analyse d'images satellites de troupeaux bovins a-t-elle contribué ?",opts:["Mémorisation des routes","Sensibilité au champ magnétique","Prédiction météo","Hiérarchie sociale"],ans:1,expl:"L'analyse de 8 510 images satellites (Begall et al., 2008) a montré que 60-70% des bovins s'alignent sur l'axe nord-sud, révélant une sensibilité magnétique."},
+  {id:28,species:'Chien',system:'Cardiovasculaire',q:"Que signifie l'arythmie sinusale respiratoire chez le chien ?",opts:["Maladie cardiaque grave","Variation normale de FC avec la respiration","FC trop lente","Anomalie congénitale"],ans:1,expl:"L'arythmie sinusale respiratoire (FC accélérée à l'inspiration, ralentie à l'expiration) est normale chez le chien sain — c'est même un signe de bonne santé."},
+  {id:29,species:'Ovin',system:'Nerveux',q:"Pendant combien de temps un mouton peut-il mémoriser un visage ?",opts:["Quelques jours","1 mois","6 mois","Plus de 2 ans"],ans:3,expl:"Des chercheurs de Cambridge ont démontré que les moutons mémorisent jusqu'à 50 visages pendant plus de 2 ans, grâce à des zones cérébrales spécialisées."},
+  {id:30,species:'Volaille',system:'Reproducteur',q:"Combien de temps le sperme reste-t-il viable chez la poule ?",opts:["Quelques heures","1-2 jours","Jusqu'à 3 semaines","Plusieurs mois"],ans:2,expl:"La poule stocke le sperme jusqu'à 3 semaines dans ses glandes utéro-vaginales. Un seul accouplement peut féconder 10 à 15 œufs consécutifs."},
+  {id:31,species:'Cheval',system:'Locomoteur',q:"Qu'est-ce que l'apparatus suspensorius chez le cheval ?",opts:["Un muscle du dos","Système de verrouillage passif des membres pour le repos debout","L'os sésamoïde","Un ligament croisé"],ans:1,expl:"L'apparatus suspensorius est un système de verrouillage passif des articulations qui permet au cheval de se reposer debout sans dépenser d'énergie musculaire."},
+  {id:32,species:'Bovin',system:'Locomoteur',q:"Qu'est-ce que la double culotte chez certains bovins ?",opts:["Race avec deux queues","Hypermusculature liée à la mutation du gène myostatine","Malformation congénitale","Excès de graisse"],ans:1,expl:"La double culotte (ex: Blanc-Bleu Belge) résulte d'une mutation du gène GDF8 (myostatine) qui lève l'inhibition de croissance musculaire."},
+  {id:33,species:'Porc',system:'Cardiovasculaire',q:"Pourquoi les coronaires du porc intéressent-elles la médecine humaine ?",opts:["Très résistantes","Absence d'anastomoses, similaire à l'humain","Très larges","Plus riches en O₂"],ans:1,expl:"Les coronaires porcines, comme les coronaires humaines, ont très peu d'anastomoses. Le porc est vulnérable à l'infarctus — excellent modèle biomédicale."},
+  {id:34,species:'Chat',system:'Locomoteur',q:"Quel est le nombre approximatif d'os dans le squelette du chat adulte ?",opts:["150","200","230","319"],ans:2,expl:"Le chat adulte possède environ 230 os. À titre comparatif : le chien ~319, le cheval ~205 (réduction digitale extrême)."},
+  {id:35,species:'Cheval',system:'Respiratoire',q:"Comment la respiration du cheval est-elle liée au galop ?",opts:["Indépendante","1 foulée = 1 cycle respiratoire","Il retient son souffle","Il respire uniquement à l'arrêt"],ans:1,expl:"Au galop, chaque foulée force une expiration (viscères comprimés) puis une inspiration. La fréquence respiratoire ne peut dépasser la fréquence de galop."},
+  {id:36,species:'Bovin',system:'Reproducteur',q:"Dès quel jour de gestation le diagnostic par palpation transrectale est-il possible chez la vache ?",opts:["10 jours","21 jours","35 jours","60 jours"],ans:2,expl:"Le diagnostic de gestation par palpation transrectale est possible dès 35 jours pour un praticien expérimenté (vésicule embryonnaire ou corps jaune persistant)."},
+  {id:37,species:'Volaille',system:'Digestif',q:"Quel organe stocke temporairement la nourriture avant la digestion chez la volaille ?",opts:["Gésier","Jabot","Proventricule","Cæcum"],ans:1,expl:"Le jabot est un diverticule de l'œsophage servant de réservoir alimentaire. La nourriture progresse ensuite vers le proventricule puis le gésier."},
+  {id:38,species:'Chat',system:'Nerveux',q:"Quelle gamme de fréquences le chat peut-il entendre ?",opts:["20-20 000 Hz","55-79 000 Hz","100-50 000 Hz","1-64 000 Hz"],ans:1,expl:"Le chat entend jusqu'à 79 000 Hz, ce qui lui permet de percevoir les ultrasons des souris (20-90 kHz) — une adaptation précise à sa proie principale."},
+  {id:39,species:'Chien',system:'Locomoteur',q:"Combien de doigts compte le membre antérieur du chien ?",opts:["3","4","5","6"],ans:2,expl:"Le membre antérieur du chien possède 5 doigts dont le pouce (I) vestigial, situé en position médiale haute — l'ergot ne touche pas le sol."},
+  {id:40,species:'Bovin',system:'Cardiovasculaire',q:"Quelle est la fréquence cardiaque normale d'un bovin adulte au repos ?",opts:["20-30 bpm","40-70 bpm","90-120 bpm","150+ bpm"],ans:1,expl:"La FC bovine au repos est de 40 à 70 bpm. Elle est plus élevée chez le veau (80-110 bpm) et lors d'un stress ou effort."},
+  {id:41,species:'Ovin',system:'Locomoteur',q:"À quoi servent les glandes interdigitées du mouton ?",opts:["Lubrifier les onglons","Sécréter une substance odorante de communication","Produire du venin","Excrèter de la sueur"],ans:1,expl:"Les glandes interdigitées sécrètent des phéromones permettant aux membres d'un troupeau de se retrouver et de communiquer chimiquement."},
+  {id:42,species:'Caprin',system:'Digestif',q:"Les chèvres sont-elles des ruminants ?",opts:["Non, monogastriques","Oui, 4 compartiments","Oui, 2 compartiments","Non, fermentation cæcale"],ans:1,expl:"Les caprins sont des ruminants polygastriques avec rumen, réseau, feuillet et caillette — identique aux bovins et ovins."},
+  {id:43,species:'Cheval',system:'Digestif',q:"Quel volume de salive le cheval produit-il par jour ?",opts:["5 L","15 L","30 L","100 L"],ans:2,expl:"Le cheval produit environ 30 L de salive par jour. Riche en bicarbonate, elle tamponne l'acidité gastrique. La production est proportionnelle au temps de mastication."},
+  {id:44,species:'Porc',system:'Nerveux',q:"Pourquoi utilise-t-on le porc comme modèle en neurosciences ?",opts:["Cerveau identique au nôtre","Neuroanatomie et cortex préfrontal proches de l'humain","Insensible à la douleur","Cerveau facile à prélever"],ans:1,expl:"Le cerveau du porc est proche de celui de l'humain en taille, en gyration et en organisation du cortex préfrontal — utilisé pour étudier le développement cérébral."},
+  {id:45,species:'Chat',system:'Reproducteur',q:"Quelle est la durée de gestation de la chatte ?",opts:["~45 jours","~63-65 jours","~80 jours","~114 jours"],ans:1,expl:"La gestation de la chatte dure 63 à 65 jours depuis l'ovulation. La portée moyenne est de 3 à 5 chatons."},
+  {id:46,species:'Bovin',system:'Digestif',q:"Quelle est la durée quotidienne de rumination chez une vache laitière ?",opts:["1-2 heures","4-5 heures","7-9 heures","12-14 heures"],ans:2,expl:"Une vache laitière rumine entre 7 et 9 heures par jour, régurgitant et remâchant ses aliments 40 000 à 70 000 fois. C'est un indicateur clé de bien-être."},
+  {id:47,species:'Volaille',system:'Cardiovasculaire',q:"Quelle est la température corporelle normale d'un poulet ?",opts:["37-38°C","38,5-39,5°C","40,5-42°C","43-45°C"],ans:2,expl:"La température corporelle du poulet est de 40,5 à 42°C — plus élevée que les mammifères domestiques, en lien avec un métabolisme de base élevé."},
+  {id:48,species:'Chien',system:'Digestif',q:"Quelle urgence digestive menace les chiens de grandes races à thorax profond ?",opts:["Occlusion intestinale","Dilatation-torsion gastrique (TVG)","Rupture splénique","Intussusception"],ans:1,expl:"La TVG (dilatation-torsion gastrique) est une urgence vitale : l'estomac se dilate puis tourne sur lui-même, provoquant une nécrose ischémique en quelques heures."},
+  {id:49,species:'Cheval',system:'Nerveux',q:"Quel est le champ visuel approximatif du cheval ?",opts:["180°","250°","330°","360°"],ans:2,expl:"Le cheval a un champ visuel de ~330° grâce à ses yeux latéraux. Son angle mort se situe juste derrière la tête et directement devant le chanfrein."},
+  {id:50,species:'Porc',system:'Digestif',q:"Quel pourcentage des protéines végétales le porc peut-il digérer ?",opts:["40%","65%","85%","99%"],ans:2,expl:"L'appareil digestif du porc est très efficace pour les protéines (~85%). Son pancréas sécrète une grande diversité d'enzymes protéolytiques, proche de l'humain."},
+];
+
+// State
+let pool=[], current=0, score=0, answered=false, timerStart, timerInterval, answers=[];
+
+// Pill toggle
+document.querySelectorAll('.options-row').forEach(row=>{
+  row.querySelectorAll('.opt-pill').forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      row.querySelectorAll('.opt-pill').forEach(p=>p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+});
+
+function startQuiz(){
+  const sp=document.querySelector('#filter-species .opt-pill.active')?.dataset.val||'all';
+  const sy=document.querySelector('#filter-system .opt-pill.active')?.dataset.val||'all';
+  const cn=document.querySelector('#filter-count .opt-pill.active')?.dataset.val||'20';
+  let filtered=ALL_Q.filter(q=>(sp==='all'||q.species===sp)&&(sy==='all'||q.system===sy));
+  filtered=filtered.sort(()=>Math.random()-.5);
+  const count=cn==='all'?filtered.length:Math.min(+cn,filtered.length);
+  pool=filtered.slice(0,count);
+  if(!pool.length){alert('Aucune question pour cette combinaison. Essayez une autre sélection.');return;}
+  current=0;score=0;answers=[];
+  document.getElementById('quiz-config').style.display='none';
+  document.getElementById('quiz-area').classList.add('active');
+  document.getElementById('results-area').classList.remove('active');
+  timerStart=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+  renderQuestion();
+}
+
+function updateTimer(){
+  const e=Math.floor((Date.now()-timerStart)/1000);
+  const m=String(Math.floor(e/60)).padStart(2,'0'),s=String(e%60).padStart(2,'0');
+  document.getElementById('timer-badge').textContent=`⏱ ${m}:${s}`;
+}
+
+function renderQuestion(){
+  const q=pool[current];
+  answered=false;
+  document.getElementById('btn-next').disabled=true;
+  document.getElementById('feedback-box').className='feedback-box';
+  document.getElementById('q-meta').innerHTML=`<span style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted)">Question ${current+1}/${pool.length}</span><span class="badge badge-teal">${q.species}</span><span class="badge badge-green">${q.system}</span>`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=`Question ${current+1} / ${pool.length}`;
+  document.getElementById('q-score-live').textContent=`Score : ${score}`;
+  document.getElementById('prog-fill').style.width=(current/pool.length*100)+'%';
+  const letters=['A','B','C','D'];
+  document.getElementById('answers-grid').innerHTML=q.opts.map((o,i)=>`<button class="answer-btn" onclick="selectAnswer(${i})"><span class="answer-letter">${letters[i]}</span>${o}</button>`).join('');
+  document.getElementById('btn-next').textContent=current===pool.length-1?'Voir les résultats →':'Question suivante →';
+}
+
+function selectAnswer(idx){
+  if(answered)return;
+  answered=true;
+  const q=pool[current];
+  const btns=document.querySelectorAll('.answer-btn');
+  btns.forEach(b=>b.classList.add('disabled'));
+  btns[idx].classList.add(idx===q.ans?'correct':'wrong');
+  btns[q.ans].classList.add('correct');
+  const fb=document.getElementById('feedback-box');
+  if(idx===q.ans){score++;fb.className='feedback-box correct show';fb.innerHTML='✅ <strong>Bonne réponse !</strong> '+q.expl;}
+  else{fb.className='feedback-box wrong show';fb.innerHTML='❌ <strong>Incorrect.</strong> '+q.expl;}
+  answers.push({correct:idx===q.ans,species:q.species});
+  document.getElementById('q-score-live').textContent=`Score : ${score}`;
+  document.getElementById('btn-next').disabled=false;
+}
+
+function nextQuestion(){
+  if(!answered)return;
+  current++;
+  if(current>=pool.length){showResults();return;}
+  renderQuestion();
+}
+
+function showResults(){
+  clearInterval(timerInterval);
+  document.getElementById('quiz-area').classList.remove('active');
+  document.getElementById('results-area').classList.add('active');
+  const total=pool.length,pct=Math.round(score/total*100);
+  document.getElementById('res-score').textContent=score;
+  document.getElementById('res-total').textContent=`/ ${total}`;
+  document.getElementById('res-pct').textContent=`${pct}%`;
+  let g,m,s;
+  if(pct>=90){g='🏆';m='Excellent ! Vous maîtrisez l\'anatomie comparée !';s='Résultat exceptionnel — prêt(e) pour les examens !';}
+  else if(pct>=75){g='🌟';m='Très bien !';s='Belles connaissances. Continuez sur cette lancée !';}
+  else if(pct>=60){g='👍';m='Bien !';s='Bonne base. Revoyez les points manqués.';}
+  else if(pct>=40){g='📚';m='À améliorer';s='Consultez les fiches par système pour renforcer vos bases.';}
+  else{g='💪';m='Encouragement !';s='Commencez par les fiches espèces et systèmes, puis revenez !';}
+  document.getElementById('res-grade').textContent=g;
+  document.getElementById('res-msg').textContent=m;
+  document.getElementById('res-sub').textContent=s;
+  const elapsed=Math.floor((Date.now()-timerStart)/1000);
+  const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
+  const byS={};
+  answers.forEach(a=>{if(!byS[a.species])byS[a.species]={ok:0,t:0};byS[a.species].t++;if(a.correct)byS[a.species].ok++;});
+  document.getElementById('results-breakdown').innerHTML=
+    `<div class="rb-row"><span>Score total</span><span class="rb-val ${pct>=60?'good':'bad'}">${score}/${total} (${pct}%)</span></div>
+     <div class="rb-row"><span>Temps</span><span class="rb-val">${mm}:${ss}</span></div>
+     <div class="rb-row"><span>Bonnes réponses</span><span class="rb-val good">${score}</span></div>
+     <div class="rb-row"><span>Erreurs</span><span class="rb-val bad">${total-score}</span></div>`+
+    Object.entries(byS).map(([sp,v])=>`<div class="rb-row"><span>${sp}</span><span class="rb-val ${v.ok/v.t>=.6?'good':'bad'}">${v.ok}/${v.t}</span></div>`).join('');
+}
+function startOver(){document.getElementById('results-area').classList.remove('active');document.getElementById('quiz-area').classList.add('active');current=0;score=0;answers=[];timerStart=Date.now();timerInterval=setInterval(updateTimer,1000);pool=pool.sort(()=>Math.random()-.5);renderQuestion();}
+function backToConfig(){document.getElementById('results-area').classList.remove('active');document.getElementById('quiz-config').style.display='block';clearInterval(timerInterval);}
+function confirmQuit(){if(confirm('Abandonner le quiz en cours ?'))backToConfig();}
+</script>
+</body></html>
